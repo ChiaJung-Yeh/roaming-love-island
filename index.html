@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f3eb"><meta name="description" content="漫遊嶼你 Roaming Love Island — 我們的回憶島嶼。把兩個人一起走過的風景，收藏成一座座溫暖的小島。">
+<title>漫遊嶼你 · Roaming Love Island</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='22' fill='%23e4eee5'/%3E%3Ctext x='40' y='55' text-anchor='middle' font-size='49'%3E🏝️%3C/text%3E%3C/svg%3E">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap');
+:root{--ink:#29483f;--muted:#7a877b;--paper:#faf8f1;--line:#e5e5d9;--accent:#b56748;--green:#456957}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'Noto Sans TC',sans-serif;font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #cd905c;outline-offset:3px}button{color:inherit}button:disabled{cursor:default;opacity:.4}.serif{font-family:'Noto Serif TC',serif}#app{display:grid;grid-template-columns:300px 1fr;height:100dvh;min-height:500px;overflow:hidden}aside{z-index:5;background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}.brand{padding:34px 28px 25px}.brand-mark{display:inline-grid;place-items:center;width:41px;height:41px;border-radius:50%;background:#e7eddf;font-size:23px;margin-bottom:18px}.brand h1{font:600 30px 'Noto Serif TC',serif;letter-spacing:3px;margin:0 0 8px}.english{font-size:10px;letter-spacing:2.3px;text-transform:uppercase;color:var(--muted)}.brand .tagline{margin:21px 0 0;font-family:'Noto Serif TC',serif;font-size:12px;color:#7d8777;line-height:2;letter-spacing:1px}.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 25px;padding:17px 0;text-align:center}.stats b{display:block;font:500 23px Georgia,serif}.stats span{font-size:10px;color:var(--muted);letter-spacing:1px}.side-head{display:flex;align-items:center;justify-content:space-between;padding:22px 26px 12px;font-size:11px;letter-spacing:2px}.tiny{font-size:10px;color:var(--muted);letter-spacing:0}.search{margin:0 22px 14px;position:relative}.search span{position:absolute;top:9px;left:12px}.search input{width:100%;padding:9px 12px 9px 34px;border:1px solid var(--line);border-radius:7px;background:#f2f1e9;color:var(--ink);font-size:12px}.city-list{overflow:auto;flex:1;padding:0 16px 16px;scrollbar-width:thin}.city-group{margin:2px 0 8px}.city-button{display:flex;align-items:center;width:100%;border:0;background:transparent;text-align:left;border-radius:8px;padding:10px 11px;gap:10px}.city-button:hover{background:#efeee4}.city-button .dot{width:8px;height:8px;border-radius:50%;background:var(--city)}.city-button b{font-size:13px;font-weight:500}.city-button .count{margin-left:auto;font-size:10px;color:var(--muted)}.spot-button{display:flex;text-align:left;align-items:center;gap:8px;width:calc(100% - 27px);margin-left:27px;padding:8px 9px;border:0;border-left:1px solid #dcded0;background:transparent;font-size:11px;color:#748273;line-height:1.7}.spot-button:hover,.spot-button.active{background:#e9eddf;color:#365847;border-left:2px solid #6b8a68}.spot-button small{margin-left:auto;color:#959e8d;font-size:9px;white-space:nowrap}.side-foot{padding:18px 26px;border-top:1px solid var(--line);font-size:10px;line-height:1.8;color:#8b9385;letter-spacing:.5px}.side-foot .heart{color:#bb795b}.map{position:relative;min-width:0;overflow:hidden;background:#b6dcd7}#scene{width:100%;height:100%;display:block;touch-action:none}.map-top{position:absolute;left:28px;right:25px;top:25px;display:flex;align-items:start;justify-content:space-between;pointer-events:none;gap:12px}.map-caption{padding:13px 17px;background:#faf8f1ed;border:1px solid #fff8;box-shadow:0 4px 22px #33584a0b;border-radius:11px}.map-caption p{margin:0;font-size:10px;letter-spacing:2px;color:#7b8e7c}.map-caption h2{margin:5px 0 0;font:600 18px 'Noto Serif TC',serif;letter-spacing:2px}.map-top .pill{pointer-events:auto}.pill{border:1px solid #fff9;background:#faf8f1ee;border-radius:25px;padding:10px 16px;box-shadow:0 3px 18px #2f574e0a;font-size:11px;display:flex;align-items:center;gap:8px}.pill .live{width:6px;height:6px;background:#729b68;border-radius:50%}.map-actions{position:absolute;right:23px;top:100px;display:flex;flex-direction:column;gap:8px}.icon-button{display:grid;place-items:center;border:1px solid #fff9;background:#faf8f1ed;box-shadow:0 3px 12px #2f574e0b;width:39px;height:39px;border-radius:11px;font-size:17px}.icon-button:hover{background:#fff}.compass{position:absolute;right:27px;bottom:165px;text-align:center;pointer-events:none;font-family:Georgia,serif;color:#466c60;font-size:11px}.compass i{display:block;font-size:31px;font-style:normal;line-height:1.3}.map-note{position:absolute;bottom:122px;left:28px;color:#3e6c61;font-size:10px;letter-spacing:.7px;pointer-events:none}.toolbar{position:absolute;bottom:25px;left:25px;right:25px;display:flex;align-items:center;gap:18px;justify-content:space-between;background:#faf8f1f5;backdrop-filter:blur(14px);padding:15px 18px;border-radius:14px;border:1px solid #fff9;box-shadow:0 7px 35px #284b4115}.tool-group{display:flex;gap:10px;align-items:center}.tool-group label{font-size:10px;color:#8a9382;letter-spacing:1px}.tool-group select{border:0;background:#eeeee3;border-radius:7px;color:var(--ink);font-size:11px;padding:8px 25px 8px 9px;max-width:190px}.divider{height:28px;width:1px;background:var(--line)}.follow-button{border:0;border-radius:7px;background:#456957;color:#fff;font-size:11px;padding:9px 13px;white-space:nowrap}.follow-button.alt{background:#e8ecdf;color:#456957}.toolbar .tool-controls{display:flex;gap:6px}.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}.island-label{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;opacity:0;transition:opacity .3s;pointer-events:auto;background:#faf8f1f0;backdrop-filter:blur(5px);border:1px solid #fff7;border-radius:9px;padding:7px 13px;box-shadow:0 3px 13px #3155460c}.island-label b{font-family:'Noto Serif TC',serif;font-size:13px;letter-spacing:2px}.island-label span{display:block;font-size:8px;color:#8c9685;letter-spacing:1px;margin-top:3px}.tooltip{position:absolute;pointer-events:none;padding:8px 13px;border-radius:9px;background:#29483fef;color:#fff;font-size:11px;display:none;z-index:7;box-shadow:0 4px 18px #1d3c3520}.ride-card{position:absolute;left:28px;bottom:143px;max-width:285px;background:#faf8f1f5;border:1px solid #fff9;border-radius:12px;padding:15px 17px;box-shadow:0 5px 24px #31554614;display:none}.ride-card .overline{font-size:9px;letter-spacing:2px;color:#9b8466}.ride-card strong{display:block;font:600 17px 'Noto Serif TC',serif;margin:7px 0}.ride-card p{font-size:11px;color:#768675;line-height:1.8;margin:0}.ride-card button{background:transparent;border:0;padding:9px 0 0;color:#ab7151;font-size:11px}.loading{position:absolute;inset:0;background:#d9e7df;display:grid;place-content:center;text-align:center;z-index:15;transition:opacity .5s}.loading .isle{font-size:48px;animation:bob 2s infinite ease-in-out}.loading p{font:500 18px 'Noto Serif TC',serif;letter-spacing:3px}.loading small{font-size:11px;color:#728b77}.loading.error{padding:30px}.loading.error small{max-width:400px;line-height:2}.modal{border:0;padding:0;border-radius:20px;background:var(--paper);color:var(--ink);max-width:none;width:min(990px,92vw);max-height:90dvh;overflow:auto;box-shadow:0 25px 100px #122d3c55}.modal::backdrop{background:#203b37a6;backdrop-filter:blur(6px)}.album-top{padding:27px 32px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#faf8f1f5;backdrop-filter:blur(18px);z-index:2}.album-overline{color:#a17f5d;letter-spacing:2px;font-size:10px}.album-heading{display:flex;justify-content:space-between;align-items:center;gap:16px}.album-heading h2{margin:9px 0 13px;font:600 26px 'Noto Serif TC',serif;letter-spacing:2px}.close-button{border:1px solid var(--line);background:transparent;border-radius:50%;width:33px;height:33px;font-size:20px;flex-shrink:0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{background:#ebece1;border:1px solid transparent;border-radius:6px;padding:7px 12px;font-size:11px;color:#788474}.tab[aria-selected=true]{color:#fff;background:#456957}.album-body{padding:23px 32px 32px}.album-intro{display:flex;gap:24px;justify-content:space-between;margin-bottom:22px}.album-intro p{max-width:640px;font-size:12px;line-height:2;color:#788373;margin:0}.album-meta{white-space:nowrap;font-size:11px;color:#a18668;line-height:2}.photo-grid{columns:3;column-gap:13px}.photo-card{break-inside:avoid;margin:0 0 15px;border:1px solid #e5e6dc;background:#fffef9;padding:7px;border-radius:3px;box-shadow:0 2px 7px #47604b08}.photo-card button{display:block;width:100%;border:0;background:#e6ecdf;padding:0;min-height:80px}.photo-card img{display:block;width:100%;height:auto;min-height:100px;object-fit:cover;transition:filter .2s}.photo-card button:hover img{filter:brightness(1.06)}.photo-card figcaption{padding:9px 5px 6px;font-size:10px;color:#939a87;display:flex;justify-content:space-between;gap:5px}.memory{margin:14px 0 26px;padding:23px 26px;background:#eeeee2;border-radius:10px;border-left:3px solid #b7926d}.memory .caption{font-size:9px;letter-spacing:2px;color:#a08768}.memory p{font-family:'Noto Serif TC',serif;font-size:14px;line-height:2.1;letter-spacing:.6px;margin:9px 0 0}.source{font-size:10px;color:#9b9d8d;text-decoration:underline}.album-footer{font-size:9px;letter-spacing:1.4px;color:#a4a491;display:flex;align-items:center;gap:12px;margin-top:25px}.album-footer:before,.album-footer:after{content:'';height:1px;background:#e3e4d7;flex:1}.lightbox{background:#142c29ed;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;overflow:hidden;color:#fff}.lightbox::backdrop{background:#152c29}.lightbox-shell{display:grid;grid-template-rows:60px 1fr 58px;height:100%;padding:0 20px}.lightbox-head{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#d8e0d4}.lightbox-head button{background:transparent;color:#fff;border:1px solid #6a8274;border-radius:50%;width:33px;height:33px;font-size:21px}.lightbox-image{min-height:0;position:relative;display:grid;place-items:center}.lightbox-image img{max-width:100%;max-height:calc(100dvh - 125px);object-fit:contain}.lightbox-nav{position:absolute;top:50%;border:1px solid #ffffff55;background:#142d2980;color:#fff;width:43px;height:43px;border-radius:50%;font-size:25px}.lightbox-nav.prev{left:3px}.lightbox-nav.next{right:3px}.lightbox-caption{text-align:center;color:#c0d0c0;font-size:11px;padding:17px}.mobile-menu{display:none}.empty{padding:15px;color:#9b9d8e;font-size:12px}.help{padding:30px;max-width:560px}.help h2{font:600 23px 'Noto Serif TC',serif}.help ul{padding-left:20px;color:#778570;font-size:12px;line-height:2.4}.help p{font-size:11px;line-height:2;color:#8c927f}.help button{float:right}.toast{position:absolute;left:50%;top:100px;transform:translateX(-50%);z-index:14;background:#29483fea;color:white;padding:11px 19px;font-size:12px;border-radius:20px;pointer-events:none;opacity:0;transition:opacity .3s}.mobile-shade{display:none}@keyframes bob{50%{transform:translateY(-8px) rotate(-4deg)}}
+@media(min-width:1600px){#app{grid-template-columns:330px 1fr}.brand{padding:43px 33px 30px}.brand h1{font-size:34px}.city-list{padding-left:21px;padding-right:21px}}
+@media(max-width:1150px){#app{grid-template-columns:255px 1fr}.brand{padding:25px 23px 20px}.brand h1{font-size:26px}.toolbar{flex-wrap:wrap;gap:10px;padding:12px}.tool-group{gap:6px}.toolbar .divider{display:none}.tool-group select{max-width:155px}.map-note{bottom:155px}.compass{bottom:190px}.ride-card{bottom:178px}}
+@media(max-width:760px){#app{display:block;min-height:0}.map{height:100dvh}aside{position:absolute;left:0;top:0;height:100dvh;width:280px;transform:translateX(-100%);transition:transform .25s;z-index:30}body.menu-open aside{transform:translateX(0)}body.menu-open .mobile-shade{display:block;position:fixed;inset:0;background:#203b3777;z-index:29}.brand{padding-top:26px}.mobile-menu{display:grid}.map-top{top:17px;left:16px;right:16px}.map-caption{padding:10px 13px;margin-left:49px}.map-caption p{font-size:8px;letter-spacing:1px}.map-caption h2{font-size:15px}.map-top .pill{padding:9px 11px;font-size:10px}.map-actions{right:16px;top:87px}.mobile-menu{position:absolute;left:16px;top:20px;z-index:4}.toolbar{bottom:max(15px,env(safe-area-inset-bottom));left:12px;right:12px;gap:11px;padding:12px;justify-content:start;border-radius:12px}.tool-group{flex:1;gap:6px;min-width:0}.tool-group label{font-size:9px;white-space:nowrap}.tool-group select{min-width:0;flex:1;max-width:none;padding:8px 18px 8px 7px;font-size:10px}.toolbar .tool-group.ride{flex-basis:100%}.toolbar .tool-controls{gap:6px;margin-left:auto}.follow-button{font-size:10px;padding:8px 10px}.map-note{bottom:143px;left:16px;font-size:8px;max-width:75%;line-height:1.7}.compass{bottom:154px;right:22px}.compass i{font-size:25px}.ride-card{left:14px;bottom:175px;max-width:250px;padding:12px 14px}.modal{width:96vw;max-height:94dvh;border-radius:15px}.album-top{padding:22px 20px 17px}.album-heading h2{font-size:22px}.album-body{padding:20px}.album-intro{display:block}.album-meta{margin-top:9px}.photo-grid{columns:2;column-gap:9px}.photo-card{padding:5px;margin-bottom:10px}.photo-card figcaption{font-size:8px;padding:7px 1px}.memory{padding:18px}.memory p{font-size:13px}.island-label{padding:5px 9px}.island-label b{font-size:11px}.island-label span{font-size:7px}.map-top .pill span:last-child{display:none}.lightbox-shell{padding:0 10px}.lightbox-nav{width:35px;height:35px}.toast{top:90px;white-space:nowrap;font-size:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+<style>
+.toolbar,.map-top,.map-actions,.compass,.map-note,.ride-card{z-index:3}.island-label{padding:6px 11px;min-width:83px;background:#faf8f1dd}.island-label b{font-size:12px}.island-label span{font-size:7px;letter-spacing:.7px}#cockpit{position:absolute;inset:0;pointer-events:none;display:none;z-index:1;box-shadow:inset 20px 0 0 #4e6258,inset -20px 0 0 #4e6258}#cockpit:before{content:'';position:absolute;top:0;left:0;right:0;height:12px;background:#4e6258}#cockpit:after{content:'♡　下一站，與你同行';position:absolute;left:0;right:0;bottom:0;height:130px;background:linear-gradient(#596d5e,#3c5149);border-top:8px solid #b2b99e;border-radius:35% 35% 0 0;text-align:center;padding-top:12px;color:#e4ddbf;font-size:10px;letter-spacing:3px}@media(max-width:760px){.island-label{min-width:65px;padding:5px 8px}.island-label b{font-size:10px}#cockpit{box-shadow:inset 10px 0 0 #4e6258,inset -10px 0 0 #4e6258}#cockpit:after{height:153px}}
+</style>
+</head>
+<body>
+<div id="app">
+<div class="mobile-shade" id="shade"></div>
+<aside aria-label="城市與景點導覽">
+ <div class="brand"><span class="brand-mark" aria-hidden="true">🏝</span><h1>漫遊嶼你</h1><div class="english">Roaming Love Island</div><p class="tagline">我們的回憶島嶼<br><span style="font-family:Georgia,serif;font-size:11px;letter-spacing:.6px">Our Island of Memories</span></p></div>
+ <div class="stats"><div><b id="city-count">6</b><span>座島嶼</span></div><div><b id="spot-count">14</b><span>處風景</span></div><div><b id="photo-count">88</b><span>張回憶</span></div></div>
+ <div class="side-head"><span>我們的足跡</span><span class="tiny">2023 — 2024</span></div>
+ <div class="search"><span aria-hidden="true">⌕</span><input id="search" placeholder="尋找一段回憶…" aria-label="搜尋城市或景點"></div>
+ <nav class="city-list" id="city-list"></nav>
+ <footer class="side-foot"><span class="heart">♡</span> 把一起走過的風景，收藏成島。<br><span style="font-family:Georgia,serif;font-size:9px">A little world, a lifetime of us.</span></footer>
+</aside>
+<main class="map" aria-label="可旋轉的三維旅遊群島">
+ <canvas id="scene" aria-label="3D 群島，亦可從城市與景點清單開啟相簿"></canvas>
+ <div class="labels" id="labels"></div><div id="cockpit" aria-hidden="true"></div>
+ <button id="menu" class="icon-button mobile-menu" aria-label="開啟景點選單">☰</button>
+ <div class="map-top"><div class="map-caption"><p>OUR LITTLE ARCHIPELAGO</p><h2>每一座島，都有我們。</h2></div><button class="pill" id="help"><span class="live"></span><span id="day-label">晴午 · 晴朗</span><span style="color:#a2a58c">／ 操作指南</span></button></div>
+ <div class="map-actions"><button class="icon-button" id="home" title="回到群島全景" aria-label="回到群島全景">⌂</button><button class="icon-button" id="zoom-in" title="放大" aria-label="放大">＋</button><button class="icon-button" id="zoom-out" title="縮小" aria-label="縮小">−</button><button class="icon-button" id="toggle-labels" title="切換城市標籤" aria-label="切換城市標籤" aria-pressed="true">名</button></div>
+ <div class="compass"><span id="north">N</span><i id="needle">↑</i><span>方位示意</span></div>
+ <div class="map-note" id="map-note">拖曳旋轉 · 滾輪縮放 · 點小屋翻閱回憶<br>島嶼與交通為地理方位示意，非實際比例</div>
+ <div class="ride-card" id="ride-card"><span class="overline" id="ride-status">沿途的回憶</span><strong id="ride-title"></strong><p id="ride-description"></p><button id="ride-open">打開這段回憶 ↗</button></div>
+ <div class="toolbar">
+  <div class="tool-group"><label for="time">時光</label><select id="time"><option value="morning">☀ 晨光</option><option value="noon" selected>☀ 晴午</option><option value="sunset">◒ 夕照</option><option value="night">☾ 星夜</option></select></div>
+  <div class="tool-group"><label for="weather">天氣</label><select id="weather"><option value="clear">晴朗</option><option value="cloudy">多雲</option><option value="rain">小雨</option><option value="snow">飄雪</option></select></div>
+  <span class="divider"></span>
+  <div class="tool-group ride"><label for="vehicle">一起搭乘</label><select id="vehicle" aria-label="選擇交通路線"></select><div class="tool-controls"><button class="follow-button" id="follow">跟隨</button><button class="follow-button alt" id="onboard">車內</button></div></div>
+ </div>
+ <div id="tooltip" class="tooltip"></div><div class="toast" id="toast" role="status"></div>
+ <div class="loading" id="loading"><div class="isle">🏝</div><p>把回憶，慢慢築成島。</p><small>正在準備我們的小世界…</small></div>
+</main>
+</div>
+<dialog class="modal" id="album" aria-labelledby="album-title"><div class="album-top"><div class="album-overline" id="album-city"></div><div class="album-heading"><h2 id="album-title"></h2><button class="close-button" id="album-close" aria-label="關閉相簿">×</button></div><div class="tabs" id="date-tabs" role="tablist" aria-label="造訪日期"></div></div><div class="album-body" id="album-panel" role="tabpanel"><div class="album-intro"><p id="album-intro"></p><div class="album-meta" id="album-meta"></div></div><div class="photo-grid" id="photos"></div><div class="memory"><span class="caption">OUR LITTLE MEMORY ／ 我們的旅途手札</span><p id="memory"></p></div><a class="source" id="source" target="_blank" rel="noopener noreferrer">景點介紹參考 ↗</a><div class="album-footer">ROAMING LOVE ISLAND · 與你同行</div></div></dialog>
+<dialog class="lightbox" id="lightbox" aria-label="放大照片"><div class="lightbox-shell"><div class="lightbox-head"><span id="lightbox-title"></span><button id="lightbox-close" aria-label="關閉放大照片">×</button></div><div class="lightbox-image"><img id="large-photo" alt=""><button class="lightbox-nav prev" id="prev" aria-label="上一張照片">‹</button><button class="lightbox-nav next" id="next" aria-label="下一張照片">›</button></div><div class="lightbox-caption" id="lightbox-caption"></div></div></dialog>
+<dialog class="modal" id="help-dialog"><div class="help"><button class="close-button" id="help-close" aria-label="關閉操作指南">×</button><h2>慢慢逛，我們的小世界。</h2><ul><li>拖曳旋轉島嶼，滾輪縮放；右鍵拖曳可平移。</li><li>手機單指旋轉，雙指縮放或平移。</li><li>點擊建築或左側景點，靠近一段回憶。</li><li>相簿以日期分頁，點照片可放大欣賞。</li><li>搭乘運具，選擇跟隨或車內視角，沿途會提示附近相簿。</li><li>再次點選已啟用的搭乘模式，即可退出；全景按鈕會回到群島。</li></ul><p>縣市位置保留大略南北、東西關係，為方便觀看而調整距離與島嶼大小。公路、高鐵、臺鐵路線皆為示意；高鐵站到湖口、臺南市區與其他景點需轉乘。島內慢遊是遊戲中的環島路線。</p><p>照片已依擁有者要求公開；相簿日期取自原始檔名。本站需要網路載入 Three.js 與 Tailwind CSS。</p></div></dialog>
+<noscript>請啟用 JavaScript，以探索漫遊嶼你與旅遊相片集。</noscript>
+<script>
+window.addEventListener('error',e=>{if(e.filename&&/index|three|Orbit/.test(e.filename)){const el=document.querySelector('#loading');if(el&&el.style.display!=='none'){el.classList.add('error');el.querySelector('p').textContent='小島暫時沒有抵達。';el.querySelector('small').textContent='請確認網路可以載入 Three.js CDN，然後重新整理。相簿仍可從左側清單開啟。';}}});
+</script>
+<script type="module">
+// App content and gallery work independently of the 3D renderer.
+const $=s=>document.querySelector(s);
+const CITIES=[
+ {id:'newtaipei',name:'新北',en:'NEW TAIPEI',x:1,z:-43,r:8,color:'#91a986',lat:25.17,lon:121.44},
+ {id:'taipei',name:'臺北',en:'TAIPEI',x:18,z:-25,r:11,color:'#a1ad73',lat:25.04,lon:121.56},
+ {id:'taoyuan',name:'桃園',en:'TAOYUAN',x:-22,z:-26,r:10,color:'#d0b17b',lat:25.08,lon:121.23},
+ {id:'hsinchu',name:'新竹',en:'HSINCHU',x:-38,z:1,r:10,color:'#a0b5a0',lat:24.9,lon:121.05},
+ {id:'yilan',name:'宜蘭',en:'YILAN',x:43,z:9,r:17,color:'#789d87',lat:24.68,lon:121.77},
+ {id:'tainan',name:'臺南',en:'TAINAN',x:-31,z:64,r:21,color:'#c49776',lat:23,lon:120.22}
+];
+const SPOTS=[
+ {name:'兒童新樂園',city:'taipei',type:'wheel',intro:'臺北士林的遊樂園，摩天輪與繽紛設施，替平凡的一天加上一點童話。',source:'https://www.tcap.taipei/'},
+ {name:'臺北交大',city:'taipei',type:'campus',intro:'一組關於畢業、陪伴與成長的校園紀念照。依原始相簿名稱保留「臺北交大」，不另推定具體校區。',source:'https://www.nycu.edu.tw/'},
+ {name:'淡水小白宮',city:'newtaipei',type:'palace',intro:'淡水河畔的白色洋樓，以半圓拱廊與橘色屋頂留下優雅身影。走進庭園，也走進一段柔軟的午後。',source:'https://newtaipei.travel/zh-tw/attractions/detail/110071'},
+ {name:'桃園機場',city:'taoyuan',type:'airport',intro:'桃園國際機場，連結臺灣與世界的起點。對我們而言，這裡也收藏了出發前最捨不得的擁抱。',source:'https://www.taoyuan-airport.com/'},
+ {name:'湖口教堂',city:'hsinchu',type:'church',intro:'湖口老街的天主堂，以磚牆與尖塔留下小鎮的歷史風景，也是這次畢業合照裡，屬於兩個人的紀念背景。',source:'https://travel.hsinchu.gov.tw/'},
+ {name:'冬山河與五結海邊',city:'yilan',type:'beach',intro:'從冬山河岸到五結海邊，沿著水與風的方向慢慢騎。這份相簿把河岸的綠意與海邊的開闊，收在同一段旅程。',source:'https://travel.yilan.gov.tw/'},
+ {name:'羅東林場',city:'yilan',type:'forest',intro:'羅東林業文化園區保存貯木池、林業鐵道與舊建築。沿著池畔與樹影散步，讀一段太平山林業留下的時光。',source:'https://www.forest.gov.tw/0000222'},
+ {name:'宜蘭幾米公園',city:'yilan',type:'park',intro:'宜蘭車站旁的幾米主題廣場，將繪本中的人物與場景帶進日常。走進故事，也把彼此放進同一張畫面。',source:'https://travel.yilan.gov.tw/'},
+ {name:'走馬瀨農場',city:'tainan',type:'farm',intro:'臺南大內的農場風景，適合看動物、走步道，讓旅程暫時慢下來，把時間留給草地與身旁的人。',source:'https://www.twtainan.net/'},
+ {name:'臺南文學館',city:'tainan',type:'literature',intro:'國立臺灣文學館設於昔日臺南州廳，以典雅的歷史建築，收藏臺灣的文字、故事與不同時代的聲音。',source:'https://www.nmtl.gov.tw/'},
+ {name:'成大',city:'tainan',type:'campus',intro:'國立成功大學的校園裡，有老樹、紅磚與適合慢慢走的路。這次把畢業以外的校園時光，也留給了彼此。',source:'https://web.ncku.edu.tw/'},
+ {name:'神農街',city:'tainan',type:'street',intro:'臺南老街的巷弄，保留低矮街屋與老城氣息。等燈亮起，沿著街道散步，讓晚上的步伐慢一點。',source:'https://www.twtainan.net/'},
+ {name:'司法博物館',city:'tainan',type:'museum',intro:'國定古蹟臺南地方法院，以圓頂與廊道留下莊重的建築表情，如今透過展示訴說司法與古蹟的故事。',source:'https://www.twtainan.net/'},
+ {name:'臺南愛國婦人會館',city:'tainan',type:'japanese',intro:'原臺南愛國婦人會館是一座和洋風格的歷史建築。木構空間、窗邊光影，讓冬日的散步多了一份安靜。',source:'https://www.twtainan.net/zh-tw/attractions/detail/758/'}
+];
+const MEMORIES={
+ '20230511 兒童新樂園':'和你一起，把大人的日常暫時放下。這一趟遊樂園之旅，讓笑容成為我們故事的開場，也悄悄翻開愛的第一頁。',
+ '20230511 淡水小白宮':'白色迴廊、淡水的風，還有雞蛋花拼成的愛心。那天的風景很溫柔，而更值得收藏的，是我們一起開啟愛情篇章的模樣。',
+ '20230621 臺北交大':'把努力的日子留在畢業照裡，也把你的陪伴放進這份完成。謝謝芊逸，一路陪我走過碩士學業；這個重要的句點，有你一起才完整。',
+ '20230622 湖口教堂':'穿上畢業的喜悅，在教堂前並肩站好。鏡頭記錄的不只有碩士畢業，也有我們一路相伴、一起向前的愛情。',
+ '20230715 冬山河與五結海邊':'沿著冬山河踩著踏板，一路把風景騎到五結海邊。不趕路，也不用特別說些什麼，能和你一起迎著風，就是這趟旅行最愜意的事。',
+ '20230716 羅東林場':'出發雪梨前，我們在宜蘭的最後一次見面，留給了羅東林場的樹影。慢慢走、緊緊擁抱，把鼓勵說給彼此聽，也把思念的勇氣帶上旅途。',
+ '20230717 桃園機場':'在機場，把捨不得藏進一次又一次的道別。遠距離的日子就要開始了，願這份相伴，能穿過每一段航程，陪我們等到下一次見面。',
+ '20231215 走馬瀨農場':'搭上火車，一起到臺南走走。在走馬瀨看動物、沿著步道慢慢散步，讓相聚的時間，長成一段輕鬆明亮的旅行。',
+ '20231215 臺南文學館':'一起走進臺灣文學的世界，在文字與故事之間停留。讀著別人的篇章，也把這段並肩的時光，悄悄寫進我們的故事。',
+ '20231216 成大':'牽著手漫步成大校園，在榕樹下留下一張合照。樹蔭把步伐放慢，而我們把這份平凡的相伴，好好收藏。',
+ '20231216 神農街':'夜色走進神農街，我們牽著手，沿著老街慢慢前行。燈光、街屋與身旁的你，讓這個晚上有了值得反覆翻看的溫度。',
+ '20231217 司法博物館':'一起走進偌大的司法博物館，在古蹟的廊道間欣賞建築、認識司法史。旅行的步伐，因為一起停下來看，也多了幾頁共同的記憶。',
+ '20231217 臺南愛國婦人會館':'徜徉在日式木屋裡，把冬天柔和的陽光留在照片中。沒有匆忙的行程，只有一起感受老屋與光影的午後。',
+ '20231230 宜蘭幾米公園':'走進幾米的繪本風景，想起那些向左走、向右走的故事。世界有許多轉彎，而最好的情節，是我們終於遇見彼此。',
+ '20240101 羅東林場':'在新年的第一天，一起乘坐火車，讓舊時林鐵的風光慢慢回到眼前。回到熟悉的羅東林場，收藏一段懷舊，也寫下新一年並肩的開場。'
+};
+const ALBUM_FILES=/* ALBUM_START */[
+ "20230511 兒童新樂園.jpg",
+ "20230511 淡水小白宮.jpg",
+ "20230621 臺北交大-1.jpg",
+ "20230621 臺北交大-2.jpg",
+ "20230621 臺北交大-3.jpg",
+ "20230621 臺北交大-4.jpg",
+ "20230622 湖口教堂-1.jpg",
+ "20230622 湖口教堂-2.jpg",
+ "20230715 冬山河與五結海邊-1.jpg",
+ "20230715 冬山河與五結海邊-2.jpg",
+ "20230715 冬山河與五結海邊-3.jpg",
+ "20230715 冬山河與五結海邊-4.jpg",
+ "20230715 冬山河與五結海邊-5.jpg",
+ "20230715 冬山河與五結海邊-6.jpg",
+ "20230715 冬山河與五結海邊-7.jpg",
+ "20230715 冬山河與五結海邊-8.jpg",
+ "20230715 冬山河與五結海邊-9.jpg",
+ "20230715 冬山河與五結海邊-10.jpg",
+ "20230715 冬山河與五結海邊-11.jpg",
+ "20230716 羅東林場-1.jpg",
+ "20230716 羅東林場-2.jpg",
+ "20230716 羅東林場-3.jpg",
+ "20230716 羅東林場-4.jpg",
+ "20230717 桃園機場-1.jpg",
+ "20230717 桃園機場-2.jpg",
+ "20231215 走馬瀨農場-1.jpg",
+ "20231215 走馬瀨農場-2.jpg",
+ "20231215 走馬瀨農場-3.jpg",
+ "20231215 走馬瀨農場-4.jpg",
+ "20231215 走馬瀨農場-5.jpg",
+ "20231215 臺南文學館-1.jpg",
+ "20231215 臺南文學館-2.jpg",
+ "20231215 臺南文學館-3.jpg",
+ "20231215 臺南文學館-4.jpg",
+ "20231215 臺南文學館-5.jpg",
+ "20231215 臺南文學館-6.jpg",
+ "20231215 臺南文學館-7.jpg",
+ "20231215 臺南文學館-8.jpg",
+ "20231215 臺南文學館-9.jpg",
+ "20231215 臺南文學館-10.jpg",
+ "20231216 成大-1.jpg",
+ "20231216 成大-2.jpg",
+ "20231216 成大-3.jpg",
+ "20231216 成大-4.jpg",
+ "20231216 成大-5.jpg",
+ "20231216 成大-6.jpg",
+ "20231216 成大-7.jpg",
+ "20231216 成大-8.jpg",
+ "20231216 成大-9.jpg",
+ "20231216 成大-10.jpg",
+ "20231216 成大-11.jpg",
+ "20231216 成大-12.jpg",
+ "20231216 成大-13.jpg",
+ "20231216 成大-14.jpg",
+ "20231216 成大-15.jpg",
+ "20231216 成大-16.jpg",
+ "20231216 成大-17.jpg",
+ "20231216 成大-18.jpg",
+ "20231216 成大-19.jpg",
+ "20231216 成大-20.jpg",
+ "20231216 成大-21.jpg",
+ "20231216 神農街-1.jpg",
+ "20231216 神農街-2.jpg",
+ "20231216 神農街-3.jpg",
+ "20231216 神農街-4.jpg",
+ "20231217 司法博物館-1.jpg",
+ "20231217 司法博物館-2.jpg",
+ "20231217 司法博物館-3.jpg",
+ "20231217 司法博物館-4.jpg",
+ "20231217 臺南愛國婦人會館-1.jpg",
+ "20231217 臺南愛國婦人會館-2.jpg",
+ "20231217 臺南愛國婦人會館-3.jpg",
+ "20231217 臺南愛國婦人會館-4.jpg",
+ "20231217 臺南愛國婦人會館-5.jpg",
+ "20231217 臺南愛國婦人會館-6.jpg",
+ "20231217 臺南愛國婦人會館-7.jpg",
+ "20231217 臺南愛國婦人會館-8.jpg",
+ "20231217 臺南愛國婦人會館-9.jpg",
+ "20231230 宜蘭幾米公園-1.jpg",
+ "20231230 宜蘭幾米公園-2.jpg",
+ "20231230 宜蘭幾米公園-3.jpg",
+ "20231230 宜蘭幾米公園-4.jpg",
+ "20231230 宜蘭幾米公園-5.jpg",
+ "20240101 羅東林場-1.jpg",
+ "20240101 羅東林場-2.jpg",
+ "20240101 羅東林場-3.jpg",
+ "20240101 羅東林場-4.jpg",
+ "20240101 羅東林場-5.jpg"
+]/* ALBUM_END */;
+const albums=new Map();
+for(const f of ALBUM_FILES){const m=f.match(/^(\d{8}) (.+?)(?:-(\d+))?\.(?:jpe?g|png|webp)$/i);if(!m)continue;let dates=albums.get(m[2]);if(!dates){dates=new Map();albums.set(m[2],dates)}if(!dates.has(m[1]))dates.set(m[1],[]);dates.get(m[1]).push({file:f,order:Number(m[3]||0)})}
+for(const dates of albums.values())for(const files of dates.values())files.sort((a,b)=>a.order-b.order);
+const dateText=d=>`${d.slice(0,4)}.${d.slice(4,6)}.${d.slice(6,8)}`;
+let activeSpot=null,activeDate=null,lightIndex=0,activePhotos=[],focusSpot=()=>{},focusCity=()=>{};
+function buildNav(q=''){$('#city-list').replaceChildren();for(const city of CITIES){const matches=SPOTS.filter(s=>s.city===city.id&&(s.name.includes(q)||city.name.includes(q)));if(!matches.length)continue;const group=document.createElement('section');group.className='city-group';group.style.setProperty('--city',city.color);const cityBtn=document.createElement('button');cityBtn.className='city-button';cityBtn.innerHTML=`<span class="dot"></span><b>${city.name}島嶼</b><span class="count">${matches.length} 處風景 ↗</span>`;cityBtn.onclick=()=>{focusCity(city);closeMenu()};group.append(cityBtn);for(const s of matches){const btn=document.createElement('button');btn.className='spot-button';btn.dataset.spot=s.name;const count=[...(albums.get(s.name)?.values()||[])].reduce((n,a)=>n+a.length,0);btn.innerHTML=`<span>${s.name}</span><small>${count} 張</small>`;btn.onclick=()=>openSpot(s);group.append(btn)}$('#city-list').append(group)}if(!$('#city-list').childElementCount)$('#city-list').innerHTML='<p class="empty">還沒有這段足跡，換個名字找找。</p>'}
+buildNav();$('#search').addEventListener('input',e=>buildNav(e.target.value.trim()));$('#photo-count').textContent=ALBUM_FILES.length;
+function closeMenu(){document.body.classList.remove('menu-open');$('#menu').setAttribute('aria-expanded','false')}
+$('#menu').onclick=()=>{const open=document.body.classList.toggle('menu-open');$('#menu').setAttribute('aria-expanded',String(open))};$('#shade').onclick=closeMenu;document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+function openSpot(s){activeSpot=s;focusSpot(s);closeMenu();document.querySelectorAll('.spot-button').forEach(b=>b.classList.toggle('active',b.dataset.spot===s.name));const c=CITIES.find(c=>c.id===s.city);$('#album-city').textContent=`${c.name}島嶼 ／ ${c.en} · OUR MEMORIES`;$('#album-title').textContent=s.name;$('#album-intro').textContent=s.intro;$('#source').href=s.source;const dates=[...(albums.get(s.name)?.keys()||[])].sort();$('#date-tabs').replaceChildren();for(const [i,d] of dates.entries()){const tab=document.createElement('button');tab.className='tab';tab.role='tab';tab.id=`date-tab-${i}`;tab.setAttribute('aria-controls','album-panel');tab.dataset.date=d;tab.textContent=dateText(d);tab.onclick=()=>showDate(d);tab.onkeydown=e=>{let j=i;if(e.key==='ArrowRight')j=(i+1)%dates.length;else if(e.key==='ArrowLeft')j=(i-1+dates.length)%dates.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=dates.length-1;else return;e.preventDefault();const t=$('#date-tabs').children[j];t.click();t.focus()};$('#date-tabs').append(tab)}if(dates.length)showDate(dates[0]);if(!$('#album').open)$('#album').showModal()}
+function showDate(d){activeDate=d;activePhotos=albums.get(activeSpot.name).get(d);$('#date-tabs').querySelectorAll('button').forEach(t=>{const on=t.dataset.date===d;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on)$('#album-panel').setAttribute('aria-labelledby',t.id)});const city=CITIES.find(c=>c.id===activeSpot.city);$('#album-meta').textContent=`${dateText(d)} ／ ${city.name}\n${activePhotos.length} 張相片`;$('#album-meta').style.whiteSpace='pre-line';$('#photos').replaceChildren();activePhotos.forEach((p,i)=>{const fig=document.createElement('figure');fig.className='photo-card';const btn=document.createElement('button');btn.setAttribute('aria-label',`放大 ${activeSpot.name} 第 ${i+1} 張照片`);const img=document.createElement('img');img.src='Album/'+encodeURIComponent(p.file);img.alt=`${dateText(d)} ${activeSpot.name}，我們的旅行紀念 ${i+1}`;img.loading='lazy';img.decoding='async';img.onerror=()=>{img.alt='照片暫時無法載入，請確認 Album 資料夾完整';fig.classList.add('photo-error')};btn.append(img);btn.onclick=()=>openLightbox(i);const cap=document.createElement('figcaption');cap.innerHTML=`<span>${dateText(d)}</span><span>${String(i+1).padStart(2,'0')} / ${String(activePhotos.length).padStart(2,'0')}</span>`;fig.append(btn,cap);$('#photos').append(fig)});$('#memory').textContent=MEMORIES[d+' '+activeSpot.name]||'把這次並肩的風景，留在我們的回憶島嶼。'}
+$('#album-close').onclick=()=>$('#album').close();$('#album').addEventListener('click',e=>{if(e.target===$('#album')){const r=$('#album').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('#album').close()}});
+function openLightbox(i){lightIndex=(i+activePhotos.length)%activePhotos.length;const p=activePhotos[lightIndex];$('#large-photo').src='Album/'+encodeURIComponent(p.file);$('#large-photo').alt=`${activeSpot.name} ${dateText(activeDate)} 第 ${lightIndex+1} 張照片`;$('#lightbox-title').textContent=`${activeSpot.name} ／ ${dateText(activeDate)}`;$('#lightbox-caption').textContent=`${lightIndex+1} / ${activePhotos.length} · 我們的回憶島嶼`;if(!$('#lightbox').open)$('#lightbox').showModal()}
+$('#lightbox-close').onclick=()=>$('#lightbox').close();$('#prev').onclick=()=>openLightbox(lightIndex-1);$('#next').onclick=()=>openLightbox(lightIndex+1);$('#lightbox').addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();openLightbox(lightIndex+1)}if(e.key==='ArrowLeft'){e.preventDefault();openLightbox(lightIndex-1)}});let swipe=0;$('#large-photo').addEventListener('touchstart',e=>swipe=e.touches[0].clientX,{passive:true});$('#large-photo').addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-swipe;if(Math.abs(dx)>50)openLightbox(lightIndex+(dx<0?1:-1))},{passive:true});$('#help').onclick=()=>$('#help-dialog').showModal();$('#help-close').onclick=()=>$('#help-dialog').close();
+let toastTimer;function toast(s){$('#toast').textContent=s;$('#toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').style.opacity=0,3200)}
+let THREE,OrbitControls;
+try{THREE=await import('three');({OrbitControls}=await import('three/addons/controls/OrbitControls.js'));await initWorld()}catch(error){console.error(error);$('#loading').classList.add('error');$('#loading').querySelector('p').textContent='小島暫時沒有抵達。';$('#loading').querySelector('small').textContent='請確認網路能載入 Three.js，或使用支援 WebGL 的瀏覽器。你仍可從左側清單開啟相簿。';setTimeout(()=>{$('#loading').style.pointerEvents='none';$('#loading').style.opacity='.78'},1500)}
+async function initWorld(){
+const canvas=$('#scene'),map=$('.map'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scene=new THREE.Scene();scene.background=new THREE.Color('#baded9');scene.fog=new THREE.FogExp2('#baded9',.0018);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
+const camera=new THREE.OrthographicCamera(-95,95,95,-95,.1,650);camera.position.set(118,142,155);const controls=new OrbitControls(camera,canvas);controls.target.set(0,0,18);controls.enableDamping=true;controls.dampingFactor=.07;controls.minZoom=.55;controls.maxZoom=5;controls.minPolarAngle=.15;controls.maxPolarAngle=Math.PI*.46;
+const cockpitCamera=new THREE.PerspectiveCamera(65,1,.1,650);
+const hemi=new THREE.HemisphereLight('#fff7df','#63917b',2.6);scene.add(hemi);const sun=new THREE.DirectionalLight('#fff2d4',3);sun.position.set(-65,100,30);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-110,right:110,top:115,bottom:-110,near:1,far:300});sun.shadow.bias=-.0006;sun.shadow.normalBias=.06;scene.add(sun);sun.target.position.set(0,0,15);scene.add(sun.target);
+const matCache=new Map();function material(color,extra={}){const key=color+JSON.stringify(extra);if(!matCache.has(key))matCache.set(key,new THREE.MeshStandardMaterial({color,roughness:.88,flatShading:true,...extra}));return matCache.get(key)}
+const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
+function mesh(geo,color,parent=scene,x=0,y=0,z=0,extra={}){const obj=new THREE.Mesh(geo,material(color,extra));obj.position.set(x,y,z);obj.castShadow=true;obj.receiveShadow=true;parent.add(obj);return obj}
+function box(w,h,d,color,parent,x=0,y=0,z=0){return mesh(new THREE.BoxGeometry(w,h,d),color,parent,x,y,z)}
+function cyl(rt,rb,h,n,color,parent,x=0,y=0,z=0){return mesh(new THREE.CylinderGeometry(rt,rb,h,n),color,parent,x,y,z)}
+function ball(r,color,parent,x=0,y=0,z=0,detail=0){return mesh(new THREE.IcosahedronGeometry(r,detail),color,parent,x,y,z)}
+function roof(w,d,y,parent,color='#a96c50'){const r=cyl(0,w*.8,1.55,4,color,parent,0,y,0);r.rotation.y=Math.PI/4;r.scale.z=d/w;return r}
+function tree(parent,x,z,scale=1,kind=0){const g=new THREE.Group();g.position.set(x,1.5,z);g.scale.setScalar(scale);parent.add(g);cyl(.2,.28,1.5,5,'#96744d',g,0,.6,0);if(kind%3===0){cyl(0,1.1,2.4,5,'#668d61',g,0,2.2,0);cyl(0,.8,1.8,5,'#7f9e68',g,0,3.25,0)}else{ball(1.5,kind%2?'#94ad73':'#789d68',g,0,2.4,0);ball(1,'#a1b982',g,.6,2.9,.3)}}
+function pathLine(points,width,color,parent=scene,y=1.46){for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],mid=a.clone().add(b).multiplyScalar(.5);const road=box(width,.07,a.distanceTo(b),color,parent,mid.x,y,mid.z);road.rotation.y=Math.atan2(b.x-a.x,b.z-a.z)}}
+const oceanGeo=new THREE.PlaneGeometry(650,650,64,64);oceanGeo.rotateX(-Math.PI/2);const ocean=mesh(oceanGeo,'#91cfc7',scene,0,-3,0,{roughness:.55,metalness:.08});ocean.castShadow=false;const oceanBase=Float32Array.from(oceanGeo.attributes.position.array);const ripples=[];const cloudGroups=[],wheels=[],citizens=[],vehicles=[],buildings=[],labels=[],windowMats=[];const islandGroups=new Map();let seed=8021;function random(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+for(let i=0;i<105;i++){const r=box(1+random()*2,.025,.13,'#d0ece2',scene,(random()-.5)*230,-2.4,(random()-.5)*230);r.rotation.y=-.45;const positions={x:r.position.x,z:r.position.z,phase:random()*8};ripples.push({obj:r,...positions})}
+const starGeo=new THREE.BufferGeometry();const starsArray=[];for(let i=0;i<350;i++)starsArray.push((random()-.5)*390,65+random()*100,(random()-.5)*390);starGeo.setAttribute('position',new THREE.Float32BufferAttribute(starsArray,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:'#fff5cd',size:.6,transparent:true,opacity:0,depthWrite:false}));scene.add(stars);
+for(const city of CITIES){const g=new THREE.Group();g.position.set(city.x,0,city.z);scene.add(g);islandGroups.set(city.id,g);const r=city.r;
+ cyl(r*.7,r*.38,7,11,'#9e8c70',g,0,-4.4,0);cyl(r*.95,r*.72,3.5,11,'#b8a584',g,0,-.5,0);cyl(r+1.7,r,1.2,11,'#eed8a6',g,0,.4,0);cyl(r-.35,r+.5,.55,11,'#a4b77d',g,0,1.2,0);cyl(r*.72,r*.79,.08,11,'#b4c48a',g,0,1.52,0);
+ const ring=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;ring.push(V(Math.cos(a)*r*.77,0,Math.sin(a)*r*.77))}pathLine(ring,.7,'#d8c79a',g,1.56);
+ const spots=SPOTS.filter(s=>s.city===city.id);spots.forEach((s,i)=>{const a=(i/spots.length)*Math.PI*2-.75;const dist=spots.length===1?0:r*.5;s.local=V(Math.cos(a)*dist,1.6,Math.sin(a)*dist);s.position=s.local.clone().add(g.position);const bg=buildLandmark(s);bg.position.copy(s.local);bg.rotation.y=-.2+(i%2)*.35;g.add(bg);bg.traverse(o=>{if(o.isMesh){o.userData.spot=s;buildings.push(o)}});pathLine([V(0,0,0),V(s.local.x,0,s.local.z)],1,'#d9c79b',g,1.58)});
+ for(let i=0;i<(r>15?17:10);i++){const a=random()*Math.PI*2;const rr=r*(.73+random()*.13);tree(g,Math.cos(a)*rr,Math.sin(a)*rr,.65+random()*.5,i)}
+ for(let i=0;i<8;i++){const a=random()*Math.PI*2;const rr=r*.95;ball(.5+random()*.4,'#d0c8a6',g,Math.cos(a)*rr,1,Math.sin(a)*rr)}
+ for(let i=0;i<5;i++){const person=personModel(['#c58c67','#66899a','#e2bc6b','#b07472','#8e9b69'][i]);g.add(person);citizens.push({obj:person,city,phase:random()*Math.PI*2,speed:.045+random()*.04,ring:r*.77})}
+ const el=document.createElement('button');el.className='island-label';el.title=city.en;el.innerHTML=`<b>${city.name}島嶼</b><span>${spots.length} 處回憶</span>`;el.onclick=()=>focusCity(city);$('#labels').append(el);labels.push({el,position:V(city.x,2,city.z+r+3)});
+}
+function windows(g,w,y,z){for(let x=-w/2+.55;x<w/2;x+=.75){const m=material('#ffdda0',{emissive:'#ffd79b',emissiveIntensity:0});const pane=new THREE.Mesh(new THREE.BoxGeometry(.36,.48,.06),m);pane.position.set(x,y,z);g.add(pane);windowMats.push(m)}}
+function house(g,w=3,h=2,d=2.4,color='#f1e5cc',roofColor='#aa6f52'){box(w,h,d,color,g,0,h/2,0);roof(w,d,h+.65,g,roofColor);windows(g,w,h*.6,d/2+.04);box(.45,1.1,.08,'#9b8061',g,0,.55,d/2+.08)}
+function buildLandmark(s){const g=new THREE.Group(),type=s.type;
+ if(type==='wheel'){box(5,.18,4,'#dfcda5',g,0,.1,0);for(const x of[-1.3,1.3]){const post=box(.23,4,.23,'#e2dfcd',g,x,2,0);post.rotation.z=x>0?.25:-.25}const wheel=new THREE.Group();wheel.position.y=4.1;g.add(wheel);const hoop=mesh(new THREE.TorusGeometry(2.65,.12,5,12),'#f0e7ce',wheel);for(let i=0;i<10;i++){const a=i*Math.PI/5;const spoke=box(.075,2.65,.075,'#eadfc2',wheel,Math.sin(a)*1.325,Math.cos(a)*1.325,0);spoke.rotation.z=-a;const cab=box(.6,.55,.6,['#db9c73','#94b6ad','#e6c776'][i%3],wheel,Math.sin(a)*2.65,Math.cos(a)*2.65,0);cab.userData.cabin=true}wheels.push(wheel);house(g,1.7,1.2,1.5,'#f5dd9c','#d28867');g.children.at(-1).position.x+=0;
+ }else if(type==='church'){house(g,3,3,4,'#c89173','#6c7d71');box(1.1,4,1.1,'#d0a083',g,0,2.8,1.5);cyl(0,.9,2.2,4,'#74887b',g,0,5.7,1.5).rotation.y=Math.PI/4;box(.12,.9,.12,'#f1e6cb',g,0,7.1,1.5);box(.65,.12,.12,'#f1e6cb',g,0,7.25,1.5);
+ }else if(type==='palace'){box(5,2.3,2.8,'#fff6df',g,0,1.15,0);roof(5,3,3,g,'#cb8a60');for(let x=-2.1;x<=2.2;x+=.85){cyl(.1,.1,2,6,'#fff8e7',g,x,1,1.9);const arch=mesh(new THREE.TorusGeometry(.33,.07,4,8,Math.PI),'#fff8e7',g,x+.4,1.65,1.9)}box(5.5,.14,1,'#e6dfc7',g,0,.08,1.65);
+ }else if(type==='airport'){box(5,1.4,2.5,'#e3e3d1',g,0,.7,0);box(5.3,.16,2.8,'#91a8a0',g,0,1.5,0);windows(g,5,1,1.3);cyl(.34,.42,3.8,6,'#e7ddc3',g,2,2.2,-1);cyl(.78,.6,.85,6,'#809f9e',g,2,4.3,-1);box(8,.06,1.6,'#82938a',g,0,.08,3.7);for(let x=-3;x<3.5;x+=1)box(.5,.025,.1,'#eee4c5',g,x,.13,3.7);const plane=new THREE.Group();plane.position.set(-1,.5,3.7);g.add(plane);box(3,.35,.4,'#fff4df',plane);box(.8,.12,2.1,'#e7dbbf',plane,-.3,.1,0);box(.6,.12,1,'#bb8b66',plane,-1.1,.2,0);box(.3,.7,.12,'#c99472',plane,-1.2,.35,0);
+ }else if(type==='beach'){cyl(2.5,2.5,.1,10,'#79b9bb',g,0,.02,0);box(5,.12,1,'#cfb18a',g,0,.15,1.9);for(let x=-2;x<=2;x++)box(.1,.16,1,'#a58d6d',g,x,.24,1.9);const parasol=cyl(0,1.4,.65,8,'#e6b578',g,1,2,0);cyl(.05,.05,2,6,'#b9946e',g,1,1,0);for(const x of[-1.5,-.6]){mesh(new THREE.TorusGeometry(.38,.055,5,12),'#557566',g,x,.45,2);box(.8,.07,.08,'#b47558',g,-1.05,.8,2)}
+ }else if(type==='forest'){house(g,2.8,1.7,2,'#bc986d','#6f8d6a');const pond=cyl(2,2,.08,12,'#7ba89a',g,2,.04,1);pond.scale.z=.65;for(let i=0;i<3;i++){const log=cyl(.2,.2,1.8,6,'#a4865e',g,1.1+i*.6,.2,1);log.rotation.z=Math.PI/2}for(let i=0;i<3;i++)tree(g,-2-i*.7,-1,.7,i);
+ }else if(type==='park'){box(4,.15,3,'#dac7a3',g,0,.1,0);house(g,1.4,1.4,1.2,'#d9a66e','#84a59c');const balloon=ball(.8,'#cf9c6c',g,1.4,3.4,0,1);cyl(.025,.025,2,5,'#c3ae88',g,1.4,1.9,0);const p=personModel('#aab88f');p.position.set(1.3,.2,.6);p.scale.setScalar(1.6);g.add(p);box(1.5,.2,.4,'#a98d65',g,-1.2,.5,1.2);
+ }else if(type==='farm'){house(g,3.5,2.2,3,'#ba8061','#d4c099');box(1.4,1.5,.08,'#f0e3c8',g,0,.75,1.55);for(let i=0;i<3;i++){ball(.45,'#f9f0d7',g,-2.6+i*.9,.5,2);ball(.2,'#817c66',g,-2.3+i*.9,.5,2.15)}for(let i=0;i<5;i++)box(.1,.9,.1,'#e7d8b6',g,-2+i, .45,-2);box(4,.1,.1,'#e7d8b6',g,0,.65,-2);
+ }else if(type==='street'){for(let i=-1;i<=1;i++){const row=new THREE.Group();row.position.set(i*1.8,0,0);g.add(row);house(row,1.6,2.2,2.3,['#d3b987','#9aa88c','#d49e7b'][i+1],'#8c7155');ball(.22,'#db9e66',row,.5,1.6,1.35)}box(6,.06,1.3,'#bcb298',g,0,.05,1.8);
+ }else if(type==='literature'||type==='museum'){house(g,5,2.8,2.7,'#d9b995',type==='literature'?'#a27559':'#8caa9f');for(const x of[-1.8,-.9,0,.9,1.8])cyl(.13,.15,1.8,6,'#eadfc8',g,x,.9,1.6);if(type==='museum'){cyl(1,1,1,12,'#e2cfac',g,0,3.4,0);const dome=ball(1.15,'#8caaa0',g,0,4,0,1);dome.scale.y=.7}else{box(1.1,1.5,1,'#e4cfb0',g,0,3.5,0);const clock=cyl(.36,.36,.09,12,'#fff0cd',g,0,3.7,.55);clock.rotation.x=Math.PI/2;box(.05,.26,.04,'#81745c',g,0,3.77,.62);roof(1.3,1.3,4.6,g,'#a27559')}
+ }else if(type==='japanese'){house(g,4,2,3,'#b79d79','#7a8377');box(4.7,.15,3.6,'#d6bf98',g,0,.08,0);for(let x=-1.6;x<2;x+=.8)box(.06,1.7,.08,'#7d745b',g,x,.9,1.55);
+ }else{house(g,4.5,2.7,2.8,'#c99d79','#8a8c70');for(let x=-1.5;x<2;x+=1)cyl(.13,.16,2,6,'#e9d6b4',g,x,1,1.65);tree(g,-2.4,-1.3,1.15,1)}return g}
+function personModel(color){const g=new THREE.Group();cyl(.18,.22,.56,5,color,g,0,.64,0);ball(.19,'#e6b994',g,0,1.08,0);cyl(.21,.21,.13,6,'#75664e',g,0,1.23,0);box(.11,.35,.12,'#6f7d71',g,-.1,.19,0);box(.11,.35,.12,'#6f7d71',g,.1,.19,0);return g}
+// Paths follow plausible transport corridors, simplified for a floating archipelago.
+const city=id=>CITIES.find(c=>c.id===id);const pcity=(id,dx=0,dz=0)=>V(city(id).x+dx,1.9,city(id).z+dz);
+const highwayPts=[pcity('taipei',-1,3),pcity('taoyuan',1,4),pcity('hsinchu',2,2),V(-48,1.9,35),pcity('tainan',-4,0)];
+const hsrPts=[pcity('taipei',-2,-3),pcity('taoyuan',-1,-2),pcity('hsinchu',-3,-2),V(-56,2.3,37),pcity('tainan',-11,-1)];
+const eastPts=[pcity('taipei',4,1),V(39,1.9,-18),pcity('yilan',-1,-2),pcity('yilan',3,7)];
+const roadEastPts=[pcity('taipei',3,5),V(32,1.9,-6),pcity('yilan',-5,4)];
+const northPts=[pcity('newtaipei'),V(6,1.9,-31),pcity('taipei',-5,-1)];
+function makeRoute(points,color,kind){const curve=new THREE.CatmullRomCurve3(points);const samples=curve.getPoints(180);if(kind==='road'){mesh(new THREE.TubeGeometry(curve,180,.57,4,false),color);for(let i=0;i<samples.length;i+=5){const pos=samples[i];const dash=box(.08,.025,.58,'#eee6ce',scene,pos.x,2.5,pos.z);dash.rotation.y=Math.atan2(curve.getTangent(i/180).x,curve.getTangent(i/180).z)}}else{for(const offset of[-.22,.22]){const rail=points.map(p=>p.clone().add(V(offset,0,0)));mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(rail),170,.055,4,false),'#888a78')}for(let i=0;i<samples.length;i+=2){const pos=samples[i],tie=box(.9,.1,.13,color,scene,pos.x,pos.y-.08,pos.z);tie.rotation.y=Math.atan2(curve.getTangent(i/180).x,curve.getTangent(i/180).z)}}for(let i=8;i<samples.length;i+=16){const pos=samples[i];cyl(.23,.36,4.5,5,'#bdbaa0',scene,pos.x,-.4,pos.z)}return curve}
+const highway=makeRoute(highwayPts,'#89988a','road'),hsr=makeRoute(hsrPts,'#c5baa0','rail'),east=makeRoute(eastPts,'#b7b295','rail'),eastRoad=makeRoute(roadEastPts,'#8b9a89','road');makeRoute(northPts,'#929e8b','road');
+function vehicleModel(kind){const g=new THREE.Group();if(kind==='car'){box(.9,.48,1.5,'#d29570',g,0,.45,0);box(.75,.4,.85,'#f4e6bf',g,0,.87,-.1);box(.6,.26,.05,'#7faaa8',g,0,.91,.35);for(const x of[-.46,.46])for(const z of[-.48,.48]){const wheel=cyl(.19,.19,.12,8,'#59675b',g,x,.2,z);wheel.rotation.z=Math.PI/2}}else{for(let i=0;i<3;i++){box(.85,.65,2,'#f3e8cf',g,0,.6,-i*2.2);box(.88,.14,2.05,kind==='hsr'?'#d99a67':'#83a995',g,0,.79,-i*2.2);for(let z=-.55;z<=.55;z+=.55)box(.89,.22,.33,'#729c9c',g,0,.99,z-i*2.2);box(.7,.12,1.7,'#63786a',g,0,.22,-i*2.2)}}return g}
+function addVehicle(id,label,curve,kind,speed=.015){const obj=vehicleModel(kind);scene.add(obj);const vehicle={id,label,curve,obj,speed,progress:random()*.4,kind};vehicles.push(vehicle);const opt=document.createElement('option');opt.value=id;opt.textContent=label;$('#vehicle').append(opt);return vehicle}
+addVehicle('highway','小車 · 西部國道1號',highway,'car',.015);addVehicle('hsr','高鐵 · 臺北—桃園—新竹—臺南',hsr,'hsr',.02);addVehicle('tra','臺鐵 · 臺北—宜蘭—羅東',east,'train',.018);addVehicle('east-road','小車 · 國道5號往宜蘭',eastRoad,'car',.018);
+const tcity=city('tainan'),loopPoints=[];for(let i=0;i<16;i++){const a=i/16*Math.PI*2;loopPoints.push(V(tcity.x+Math.cos(a)*tcity.r*.77,1.9,tcity.z+Math.sin(a)*tcity.r*.77))}const loop=new THREE.CatmullRomCurve3(loopPoints,true);const islandCar=addVehicle('slow','慢遊車 · 臺南環島',loop,'car',.022);islandCar.loop=true;
+for(let i=0;i<10;i++){const g=new THREE.Group();g.position.set((random()-.5)*160,22+random()*9,(random()-.5)*150);for(let j=0;j<4;j++){const b=ball(2+random()*2,'#fff6df',g,j*2-3,random(),random()*2);b.scale.y=.5;b.castShadow=false}scene.add(g);cloudGroups.push({obj:g,baseX:g.position.x,speed:.25+random()*.2})}
+const particleCount=850,particlePos=new Float32Array(particleCount*3);for(let i=0;i<particlePos.length;i+=3){particlePos[i]=(random()-.5)*220;particlePos[i+1]=random()*70;particlePos[i+2]=(random()-.5)*220}const particleGeo=new THREE.BufferGeometry();particleGeo.setAttribute('position',new THREE.BufferAttribute(particlePos,3));const particleMat=new THREE.PointsMaterial({color:'#f3faf8',size:.16,transparent:true,opacity:.65,depthWrite:false});const particles=new THREE.Points(particleGeo,particleMat);particles.visible=false;scene.add(particles);
+const ring=mesh(new THREE.TorusGeometry(3.8,.08,5,48),'#fbdf9b',scene,0,1.9,0,{emissive:'#b8a16a',emissiveIntensity:.3});ring.rotation.x=Math.PI/2;ring.visible=false;
+let flight=null,followMode=null,nearestSpot=null,selectedVehicle=vehicles[0],showLabels=true;
+const homePosition=V(118,142,155),homeTarget=V(0,0,18);
+function leaveRide(){followMode=null;controls.enabled=true;$('#cockpit').style.display='none';$('#labels').style.display=showLabels?'':'none';$('#follow').textContent='跟隨';$('#onboard').textContent='車內';$('#ride-card').style.display='none';$('#follow').setAttribute('aria-pressed','false');$('#onboard').setAttribute('aria-pressed','false')}
+function fly(target,position,zoom=2){leaveRide();flight={from:camera.position.clone(),to:position.clone(),targetFrom:controls.target.clone(),targetTo:target.clone(),start:performance.now(),duration:reduced?0:1200,zoomFrom:camera.zoom,zoomTo:zoom}}
+focusSpot=s=>{ring.position.set(s.position.x,1.85,s.position.z);ring.visible=true;fly(s.position,V(s.position.x+35,42,s.position.z+43),2.4)};
+focusCity=c=>{ring.visible=false;fly(V(c.x,0,c.z),V(c.x+55,66,c.z+70),c.r>15?1.8:2.5)};
+$('#home').onclick=()=>{ring.visible=false;fly(homeTarget,homePosition,1)};
+function zoom(f){leaveRide();flight=null;camera.zoom=THREE.MathUtils.clamp(camera.zoom*f,controls.minZoom,controls.maxZoom);camera.updateProjectionMatrix()}
+$('#zoom-in').onclick=()=>zoom(1.2);$('#zoom-out').onclick=()=>zoom(1/1.2);$('#toggle-labels').onclick=()=>{showLabels=!showLabels;$('#labels').style.display=showLabels?'':'none';$('#toggle-labels').setAttribute('aria-pressed',String(showLabels))};
+controls.addEventListener('start',()=>{flight=null});$('#vehicle').onchange=()=>{selectedVehicle=vehicles.find(v=>v.id===$('#vehicle').value);if(followMode)toast(selectedVehicle.label)};
+function ride(mode){if(followMode===mode){leaveRide();return}flight=null;followMode=mode;controls.enabled=false;$('#cockpit').style.display=mode==='onboard'?'block':'none';$('#labels').style.display=mode==='onboard'?'none':showLabels?'':'none';$('#follow').textContent=mode==='follow'?'退出跟隨':'跟隨';$('#onboard').textContent=mode==='onboard'?'下車':'車內';$('#follow').setAttribute('aria-pressed',String(mode==='follow'));$('#onboard').setAttribute('aria-pressed',String(mode==='onboard'));toast(mode==='onboard'?'已入座，沿途一起看回憶。':'正在跟隨 '+selectedVehicle.label)}
+$('#follow').onclick=()=>ride('follow');$('#onboard').onclick=()=>ride('onboard');$('#ride-open').onclick=()=>{if(nearestSpot)openSpot(nearestSpot)};
+const themes={morning:{sky:'#dce9de',water:'#a0d4cb',sun:'#fff0d2',power:2.4,ambient:2.4,exposure:1.1},noon:{sky:'#baded9',water:'#8fcfc7',sun:'#fff1d2',power:3,ambient:2.7,exposure:1.1},sunset:{sky:'#e9c6b1',water:'#b6c8b4',sun:'#ffc58d',power:2,ambient:1.8,exposure:1.05},night:{sky:'#233e50',water:'#325967',sun:'#a5bdde',power:.65,ambient:.8,exposure:1.2}};
+function applyTheme(){const t=themes[$('#time').value],w=$('#weather').value;const sky=new THREE.Color(t.sky);if(w==='rain')sky.lerp(new THREE.Color('#899d9e'),.45);scene.background.copy(sky);scene.fog.color.copy(sky);ocean.material.color.set(t.water);sun.color.set(t.sun);sun.intensity=t.power*(w==='rain'?.65:1);hemi.intensity=t.ambient;renderer.toneMappingExposure=t.exposure;stars.material.opacity=$('#time').value==='night'&&w==='clear'?.85:0;windowMats.forEach(m=>m.emissiveIntensity=$('#time').value==='night'?1.4:$('#time').value==='sunset'?.5:0);particles.visible=w==='rain'||w==='snow';particleMat.size=w==='snow'?.36:.15;particleMat.color.set(w==='snow'?'#fffaf0':'#c3e1e4');cloudGroups.forEach((c,i)=>c.obj.visible=w==='clear'?i<3:w==='snow'?i<5:true);$('#day-label').textContent=$('#time').selectedOptions[0].textContent.replace(/[☀◒☾] /,'')+' · '+$('#weather').selectedOptions[0].textContent}
+$('#time').onchange=applyTheme;$('#weather').onchange=applyTheme;applyTheme();
+const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null,touchCount=0,hovered=null;
+function pick(e){const rect=canvas.getBoundingClientRect();pointer.set((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);raycaster.setFromCamera(pointer,camera);return raycaster.intersectObjects(buildings,false)[0]?.object.userData.spot}
+canvas.addEventListener('pointerdown',e=>{touchCount++;down=touchCount===1?{x:e.clientX,y:e.clientY,t:performance.now()}:null});
+canvas.addEventListener('pointercancel',()=>{down=null;touchCount=0});canvas.addEventListener('pointerup',e=>{touchCount=Math.max(0,touchCount-1);if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<7&&performance.now()-down.t<600&&!followMode&&e.button===0){const s=pick(e);if(s)openSpot(s)}down=null});
+canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||followMode)return;const s=pick(e);hovered=s;canvas.style.cursor=s?'pointer':'grab';$('#tooltip').style.display=s?'block':'none';if(s){const rect=map.getBoundingClientRect();$('#tooltip').textContent=s.name+' · 點開回憶';$('#tooltip').style.left=Math.min(e.clientX-rect.left+15,rect.width-175)+'px';$('#tooltip').style.top=e.clientY-rect.top-35+'px'}});canvas.addEventListener('pointerleave',()=>$('#tooltip').style.display='none');
+function resize(){const {width,height}=map.getBoundingClientRect();renderer.setSize(width,height,false);const aspect=width/height;const size=Math.max(75,72/aspect);camera.left=-size*aspect;camera.right=size*aspect;camera.top=size;camera.bottom=-size;camera.updateProjectionMatrix();cockpitCamera.aspect=aspect;cockpitCamera.updateProjectionMatrix()}
+new ResizeObserver(resize).observe(map);resize();controls.update();
+const clock=new THREE.Clock();let elapsed=0,lastNearCheck=0;const projected=V(),heading=V(),lookAt=V(),offset=V(),desired=V(),tmp=V();
+function frame(){const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;const time=elapsed;
+ const pos=oceanGeo.attributes.position;for(let i=0;i<pos.count;i++){const x=oceanBase[i*3],z=oceanBase[i*3+2];pos.array[i*3+1]=Math.sin(x*.11+time*.65)*.18+Math.cos(z*.13+time*.45)*.13}pos.needsUpdate=true;
+ if(!reduced){for(const r of ripples){r.obj.position.x=r.x+Math.sin(time*.3+r.phase)*.6;r.obj.scale.x=.8+Math.sin(time*.65+r.phase)*.25}for(const wheel of wheels){wheel.rotation.z=time*.09;wheel.children.forEach(o=>{if(o.userData.cabin)o.rotation.z=-wheel.rotation.z})}}
+ for(const c of citizens){const a=c.phase+time*c.speed;c.obj.position.set(Math.cos(a)*c.ring,1.65,Math.sin(a)*c.ring);c.obj.rotation.y=-a;c.obj.position.y+=Math.sin(time*7+c.phase)*.035}
+ for(const cloud of cloudGroups)cloud.obj.position.x=cloud.baseX+Math.sin(time*.02)*8;
+ for(const v of vehicles){v.progress=(v.progress+dt*v.speed)%(v.loop?1:2);const u=v.loop?v.progress:v.progress<=1?v.progress:2-v.progress;v.curve.getPointAt(THREE.MathUtils.clamp(u,0,.99999),v.obj.position);const tangent=v.curve.getTangentAt(THREE.MathUtils.clamp(u,0,.99999));if(!v.loop&&v.progress>1)tangent.negate();v.obj.rotation.y=Math.atan2(tangent.x,tangent.z);v.heading=tangent}
+ if(particles.visible&&!reduced){const arr=particleGeo.attributes.position.array;const snow=$('#weather').value==='snow';for(let i=0;i<arr.length;i+=3){arr[i+1]-=dt*(snow?2.4:26);arr[i]+=dt*(snow?Math.sin(time+i)*.8:-3);if(arr[i+1]<-3)arr[i+1]=65}particleGeo.attributes.position.needsUpdate=true}
+ if(flight){const f=flight;const k=f.duration?Math.min((performance.now()-f.start)/f.duration,1):1;const ease=k*k*(3-2*k);camera.position.lerpVectors(f.from,f.to,ease);controls.target.lerpVectors(f.targetFrom,f.targetTo,ease);camera.zoom=THREE.MathUtils.lerp(f.zoomFrom,f.zoomTo,ease);camera.updateProjectionMatrix();if(k===1)flight=null}
+ if(followMode){const v=selectedVehicle;heading.copy(v.heading);const onboard=followMode==='onboard';offset.copy(heading).multiplyScalar(onboard?1.3:-14);offset.y=onboard?1.65:12;desired.copy(v.obj.position).add(offset);camera.position.lerp(desired,1-Math.exp(-dt*3));lookAt.copy(v.obj.position).addScaledVector(heading,onboard?18:5);lookAt.y+=onboard?1.5:0;controls.target.lerp(lookAt,1-Math.exp(-dt*3));camera.zoom=THREE.MathUtils.lerp(camera.zoom,onboard?5:3,1-Math.exp(-dt*3));camera.updateProjectionMatrix();camera.lookAt(controls.target);
+  if(time-lastNearCheck>.25){lastNearCheck=time;let closest=null,min=18;for(const s of SPOTS){const dist=Math.hypot(s.position.x-v.obj.position.x,s.position.z-v.obj.position.z);if(dist<min){min=dist;closest=s}}nearestSpot=closest;$('#ride-card').style.display='block';$('#ride-status').textContent=onboard?'車內視角 ／ '+v.label:'跟隨旅行 ／ '+v.label;$('#ride-title').textContent=closest?'途經 '+closest.name:'下一段風景，與你同往';$('#ride-description').textContent=closest?closest.intro.slice(0,55)+'…':'沿著示意路線前行，靠近景點時，這裡會出現屬於我們的回憶。';$('#ride-open').style.display=closest?'':'none'}
+ }else controls.update();
+ ring.scale.setScalar(1+Math.sin(time*2)*.04);
+ const width=map.clientWidth,height=map.clientHeight;for(const label of labels){projected.copy(label.position).project(camera);const x=(projected.x*.5+.5)*width,y=(-projected.y*.5+.5)*height;label.el.style.left=x+'px';label.el.style.top=y+'px';label.el.style.opacity=projected.z<1&&x>0&&x<width&&y>70&&y<height-130?'1':'0';label.el.style.pointerEvents=label.el.style.opacity==='1'?'auto':'none'}
+ const dir=tmp.copy(camera.position).sub(controls.target);$('#needle').style.transform=`rotate(${Math.atan2(dir.x,dir.z)*180/Math.PI}deg)`;
+ if(followMode==='onboard'){cockpitCamera.position.copy(camera.position);cockpitCamera.quaternion.copy(camera.quaternion);renderer.render(scene,cockpitCamera)}else renderer.render(scene,camera);
+}
+renderer.setAnimationLoop(frame);document.addEventListener('visibilitychange',()=>{if(document.hidden)renderer.setAnimationLoop(null);else{clock.getDelta();renderer.setAnimationLoop(frame)}});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();toast('3D 畫面暫停，請重新整理。相簿仍可使用。')});
+$('#loading').style.opacity=0;setTimeout(()=>$('#loading').style.display='none',550);
+window.__island={scene,camera,renderer,controls,vehicles,SPOTS,CITIES,albums,openSpot,focusCity,get followMode(){return followMode},get activeDate(){return activeDate}};
+}
+</script>
+</body>
+</html>

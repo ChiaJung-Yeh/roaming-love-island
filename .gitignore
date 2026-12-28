@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+*.log
+description.xlsx
+~$*
+.env*
+.DS_Store
