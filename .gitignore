@@ -5,3 +5,5 @@ description.xlsx
 ~$*
 .env*
 .DS_Store
+source/
+audio/
