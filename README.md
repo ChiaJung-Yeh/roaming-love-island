@@ -197,3 +197,14 @@ Apple 行動裝置及小視窗預設輕量島嶼：關閉抗鋸齒與動態陰�
 依使用者要求，手機恢復 v19 原本的抗鋸齒、陰影、畫面解析度、256×256 貼圖、球體／海面細分、細節顯示距離及 30fps 上限。不再因 Apple 裝置或小視窗自動降低畫質，既有 ?view=lite 連結也採相同畫質。保留不影響畫質的索引幾何分批合併、連線逾時、載入中取消與旅行手札復原；手機仍省略額外的十城離屏預繪。
 
 node source/check-quality-v21.mjs 以 12 組視窗／像素比例比對原 v19 繪圖設定，並驗證球體、海面幾何陣列與貼圖尺寸相同；check-startup-v20.mjs 及 check-ui-v19.mjs 均通過。
+
+
+## v22 高像素密度與模型共用
+
+手機改依實際 devicePixelRatio 計算畫布，小畫面最高 3 倍、一般畫面最高 2 倍；同時依總像素與 GPU 尺寸上限控制繪圖緩衝，避免只靠降低畫質處理效能。390×844 且 3 倍像素密度的畫布為 1170×2532，較原本 1 倍增加 9 倍像素。旋轉、視窗尺寸與螢幕像素比例改變時重新計算。一般像素預算為小畫面 350 萬、大畫面 500 萬，超大 CSS 視窗至少保留 1 倍；硬體尺寸上限仍優先。
+
+保留原本模型、貼圖、抗鋸齒與陰影。大型靜態區塊內，完全相同的樹木、軌枕、護欄等以 InstancedMesh 共用幾何，不重複儲存所有頂點；按空間區塊分組以保留視錐剔除。逐一比對幾何及材質，只處理正向且無剪切的變換；透明、特殊頂點資料、變形及動態物件維持原路徑。建築與相簿點擊不改變，列車、號誌及閘門的動態群組保留。
+
+驗證入口：node source/check-rendering-v22.mjs、node source/check-world-v22.mjs、node source/check-startup-v20.mjs、node source/check-ui-v19.mjs。v21 的低解析度上限比對只代表歷史基準，現行解析度以 v22 為準。比較報告在本機 validation/v22/，本機場景建置時間不能等同於各款 Safari 的實機等待時間。
+
+參考：[Three.js InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html)、[WebGLRenderer 尺寸與像素比例](https://threejs.org/docs/pages/WebGLRenderer.html)。
