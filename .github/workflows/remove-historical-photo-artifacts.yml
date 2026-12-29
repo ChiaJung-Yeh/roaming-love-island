@@ -30,5 +30,6 @@ jobs:
           const existing=[];
           for(const t of targets){const r=await fetch(base+t.id,{headers});if(r.status===404)continue;if(!r.ok)throw Error('Cannot inspect '+t.id+': '+r.status);const a=await r.json();if(a.name!=='github-pages'||a.size_in_bytes!==t.size||a.workflow_run?.head_sha!==t.sha)throw Error('Artifact does not match approved inventory: '+t.id);existing.push(t);}
           let count=0;for(const t of existing){const r=await fetch(base+t.id,{method:'DELETE',headers});if(r.status!==204&&r.status!==404)throw Error('Delete failed '+t.id+': '+r.status);count++;console.log('Removed approved photo artifact '+t.id);}
+          for(const t of targets){const check=await fetch(base+t.id,{headers});if(check.status!==404)throw Error('Artifact still reachable: '+t.id);}
           fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Removed '+count+' of '+targets.length+' approved historical photo artifacts. Current photo-free deployments were excluded.\n');
-                    NODE
+          NODE
