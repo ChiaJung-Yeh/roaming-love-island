@@ -120,3 +120,5 @@ GitHub 伺服器的舊提交快取與無法從分支到達的物件，已請 Git
 新增建築參考：[高雄市立歷史博物館建築](https://www.khm.org.tw/tw/about/architectural)、[聚奎居](https://travel.taichung.gov.tw/zh-tw/Attractions/Intro/1500)、[果貿社區](https://khh.travel/zh-tw/attractions/detail/1206/)、[龍虎塔](https://spotlightaward.taiwan.net.tw/tourpage.php?id=91c04d69-673c-44ee-953f-bc247022f091&tag=3)、[陳定南紀念園區](https://tcmb.culture.tw/zh-tw/detail?id=295623&indexCode=Culture_Place)、[台江學園](https://www.taiwan.nps.gov.tw/home/zh-tw/topic/18761.html)。
 
 本次車型參考：[臺鐵 EMU900 外觀說明](https://www.railway.gov.tw/tra-tip-web/tip/tip00A/tipA11/discountDetl/8ae4cac3754aa62401754f6b9b0e0156)、[高雄輕軌車輛規格](https://mtbu.kcg.gov.tw/FAQs/C004600?PageType=1&id=197ec037-d14b-460e-9c86-f1b677a76d93)、[高雄二階輕軌外觀與低地板設計](https://mtbu.kcg.gov.tw/Activities/C002100?CategoryID=fb12bab3-733e-4218-9c6d-0375d3101dc9&PageType=1&id=9d430f60-418d-47f7-9fe7-e8a140d75d14)。
+
+旅行日曆已移除頂部原生月份選單與逐月箭頭，改用年份切換及 12 個月份按鈕；沒有旅程的月份維持灰階。
