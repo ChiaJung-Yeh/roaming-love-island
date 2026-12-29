@@ -190,3 +190,10 @@ Apple 行動裝置及小視窗預設輕量島嶼：關閉抗鋸齒與動態陰�
 驗證：node source/check-startup-v20.mjs、node source/check-world-v20.mjs、node source/check-ui-v19.mjs。完整輕量場景與既有幾何／站場檢查通過；瀏覽器以 390×844 驗證輕量 3D、載入中取消、手札登入、照片切換與放大、未登入相簿保護及五首音樂。未取得使用者的 iPhone／Safari 實機診斷，不能據此保證每款 Apple 裝置均已通過。
 
 參考：[WebKit 記憶體壓力與重載回報](https://bugs.webkit.org/show_bug.cgi?id=300782)、[Three.js WebGLRenderer 的 WebGL 2 需求](https://threejs.org/docs/pages/WebGLRenderer)。詳細驗證在本機 validation/v20/。
+
+
+## v21 恢復手機原畫質
+
+依使用者要求，手機恢復 v19 原本的抗鋸齒、陰影、畫面解析度、256×256 貼圖、球體／海面細分、細節顯示距離及 30fps 上限。不再因 Apple 裝置或小視窗自動降低畫質，既有 ?view=lite 連結也採相同畫質。保留不影響畫質的索引幾何分批合併、連線逾時、載入中取消與旅行手札復原；手機仍省略額外的十城離屏預繪。
+
+node source/check-quality-v21.mjs 以 12 組視窗／像素比例比對原 v19 繪圖設定，並驗證球體、海面幾何陣列與貼圖尺寸相同；check-startup-v20.mjs 及 check-ui-v19.mjs 均通過。
