@@ -1,0 +1,34 @@
+name: Remove historical photo artifacts
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type REMOVE_27_PHOTO_ARTIFACTS
+        required: true
+        type: string
+permissions:
+  actions: write
+concurrency:
+  group: historical-photo-artifact-cleanup
+  cancel-in-progress: false
+jobs:
+  cleanup:
+    if: github.event.inputs.confirmation == 'REMOVE_27_PHOTO_ARTIFACTS'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify and delete only the 27 approved photo artifacts
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const targets=[{"id":18116545239,"run":52451506038,"sha":"c808b11f2a771f9c4607199495e99ebca13bbddd","size":75781498},{"id":18116511905,"run":52454124699,"sha":"9e5c4ba5e6734ac8c33e72104d9f03187f1d1078","size":75774622},{"id":18115836189,"run":52451242153,"sha":"d26827b1b75fca4d9bd2bb2df45870c1ac68a0e9","size":75780421},{"id":18115055423,"run":52448369161,"sha":"d2de9f2f2c7fcf0c37dbb4ac3d52d4728fde80d6","size":74756271},{"id":18114496104,"run":52447911386,"sha":"c469424bca2549a3251e021f5ce5e60f6c45a6f1","size":74755932},{"id":18114139329,"run":52449218210,"sha":"662197240cfe1faf7f64d2895d913a1ce0cf00d5","size":74765334},{"id":18112022146,"run":52443291010,"sha":"4e8c10259c04852beb6137fc0f906ca4a0eea3b4","size":73742628},{"id":18111560075,"run":52439982270,"sha":"2d58e7a0f285db62739a03adaf2512a44f0803a2","size":73732543},{"id":18110410138,"run":52437340139,"sha":"18f1517ce0d9261f1f0d0182ecb16704249b5978","size":72715825},{"id":18109119907,"run":52440325205,"sha":"c7233d3004ef607cd36a3c9861a7b8e5ca0e07a5","size":73734861},{"id":18108588897,"run":52438206503,"sha":"c41eec113e805a5e45e7c44b8c5e06f825163d50","size":72720005},{"id":18108111249,"run":52433404186,"sha":"df02e5299d0bc62d996bb99f4f588a2ab8efac4d","size":71710422},{"id":18107780709,"run":52431666153,"sha":"153eb1354b2355a8bb572516408670db0c433d71","size":71711734},{"id":18107383617,"run":52434124356,"sha":"1336d46e53be043796b5151d4ac27ced84ae0290","size":71712154},{"id":18105558864,"run":52428436280,"sha":"c7b53cfffda4aa5f753e06bc255699e832b82d36","size":70714809},{"id":18105341842,"run":52427663603,"sha":"0121b2cdab519dde1ca0cdbd985b97042d5023c1","size":70714775},{"id":18105293691,"run":52428103759,"sha":"d4eeffa38ae480c0da2ccecdf3af6e9920f2e28c","size":70714796},{"id":18105241958,"run":52426231711,"sha":"5329ac2078014347b3f2ad8ea3d3f2e07a5fd929","size":70702876},{"id":18103364837,"run":52426766397,"sha":"a3c32a042aa0c55aefdc9138276f03932304bb32","size":70704437},{"id":18102835289,"run":52419547795,"sha":"26ec4c24c265bc2231301f88f060c93453fe8c94","size":69710545},{"id":18067621012,"run":52336442756,"sha":"8942de18a8fcfd58dc217c9faae83def45b38d39","size":69710447},{"id":18067068251,"run":52336789107,"sha":"a1200dcfb9bee3c2853e034ae067414cccd10043","size":69710451},{"id":18066328588,"run":52335777474,"sha":"3127f78ffebf621a0b2bd7bff881337ec9a47345","size":69710451},{"id":18064782706,"run":52330458442,"sha":"c919eac2a41b9c0439c4fa528e5da713cd527fdc","size":69705871},{"id":18061145331,"run":52319572905,"sha":"12368af005641d447b09a44c28b2396a80e3351b","size":14648764},{"id":18060936595,"run":52319927334,"sha":"1dd37be8cf78b6ab89ee90e71069551b959e0733","size":58474889},{"id":18059828924,"run":52319815982,"sha":"147c9c854d925cd1acbfd7d9a0ff3fec695f53d3","size":44118383}];
+          if(process.env.GITHUB_REPOSITORY!=='ChiaJung-Yeh/roaming-love-island'||process.env.GITHUB_REF!=='refs/heads/main')throw Error('Unexpected repository or ref');
+          const base='https://api.github.com/repos/ChiaJung-Yeh/roaming-love-island/actions/artifacts/';
+          const headers={Authorization:'Bearer '+process.env.GITHUB_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+          const existing=[];
+          for(const t of targets){const r=await fetch(base+t.id,{headers});if(r.status===404)continue;if(!r.ok)throw Error('Cannot inspect '+t.id+': '+r.status);const a=await r.json();if(a.name!=='github-pages'||a.size_in_bytes!==t.size||a.workflow_run?.head_sha!==t.sha)throw Error('Artifact does not match approved inventory: '+t.id);existing.push(t);}
+          let count=0;for(const t of existing){const r=await fetch(base+t.id,{method:'DELETE',headers});if(r.status!==204&&r.status!==404)throw Error('Delete failed '+t.id+': '+r.status);count++;console.log('Removed approved photo artifact '+t.id);}
+          fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'Removed '+count+' of '+targets.length+' approved historical photo artifacts. Current photo-free deployments were excluded.\n');
+                    NODE
