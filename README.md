@@ -76,3 +76,11 @@
 列車外觀參考：[E1000 PP 官方鐵道指南](https://www.railway.gov.tw/tra-tip-web/tip/file/e90150be-2093-4a89-ae93-afa34da7d7ed)、[EMU800 微笑號](https://www.railway.gov.tw/tra-tip-web/tip/file/d58a343d-0838-4806-8d42-b568bff79032)、[莒光號官方車型介紹](https://www.railway.gov.tw/tra-tip-web/tip/tip005/tip511/detail/4710704012105)。
 
 EMU800 與 PP E1000 模型細化：圓角車體、斜面風擋與雨刷、分離頭尾燈、目的地顯示、車門膠框與把手、不鏽鋼壓紋、屋頂空調散熱格柵、集電弓絕緣子、車底設備、輪緣與轉向架懸吊。EMU800 採藍黃弦月車頭，參考[交通部原型車設計資料](https://www.motc.gov.tw/uploaddowndoc?file=news%2F201307300858150.pdf&filedisplay=201307300858150.pdf&flag=doc)。PP 為兩端動力車加兩節客車的四節微縮展示，並非完整實車編組。
+
+## 私密相簿登入
+
+目前網站需使用已授權的個別帳號登入，照片由 Supabase 私密儲存取得。日期分頁、輪播、放大、旅行日曆及島嶼交通保留。齒輪設定中的「帳號與密碼」可修改個人密碼或登出；登入狀態保存在此分頁的 sessionStorage，登出清除照片與 Blob URL，照片快取最多保留 12 張。
+
+公開前端只包含 publishable key，不含帳號密碼或管理金鑰。後端會員白名單與 Storage RLS 限制照片讀取，沒有公開 Album 路徑備援。GitHub 的原有 Album 照片依要求保留，仍為公開檔案；此次整合不代表那些原檔已被私密化。
+
+本機整合來源：source/private-album/；驗證：validation/private-album/。初始登入資料只留在本機忽略檔，不發布 GitHub。
