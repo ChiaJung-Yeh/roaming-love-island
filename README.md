@@ -175,3 +175,18 @@ GitHub 伺服器的舊提交快取與無法從分支到達的物件，已請 Git
 網站採單一音訊播放器，逐首載入 assets/music/ 下的公開 MP3，HTML 不再內嵌音訊，大小由約 1.70 MB 降為 0.46 MB。Sound 原始 WAV 與匹配續作檔保存在本機 audio/sound-v19/；最終 WAV 在 audio/final-v19/，統一舒適背景音量並整理結尾。所有原圖、相簿與登入權限保持不變。
 
 驗證入口：node source/check-ui-v19.mjs；音檔完整性、音量及解碼紀錄在 validation/v19/。本次環境不支援聽覺輸入，已完成數值檢查，但不將其等同於主觀聽感驗證。
+
+
+## v20 Safari 啟動與復原
+
+針對 Apple Safari 在印製島嶼通行證期間出現重複錯誤的回報，降低 3D 準備階段的記憶體與 GPU 負擔：靜態模型保留索引並分批合併，不同時累積所有展開副本。模型測試中相同三角形及邊界的幾何儲存量減少約 65%；此數字是固定測試模型的結果，不等同於所有裝置的整頁記憶體降幅。
+
+Apple 行動裝置及小視窗預設輕量島嶼：關閉抗鋸齒與動態陰影、降低繪圖解析度及海面細分，保留十島、56 景點、100 台車與七列火車。手機不再在印票期間預繪十個城市的所有細節。Three.js 0.170.0 與 Supabase 2.121.0 官方套件及 MIT 授權改由 assets/vendor/ 提供，避免啟動依賴多個外部模組請求。
+
+新增「先用旅行手札」：可在手機印票期間立即使用；發生繪圖錯誤、WebGL context loss，或偵測到同一分頁上次建置未完成時，改用不建立 3D 的手札列表。這個模式保留登入、日曆、景點介紹與私密相簿。認證連線逾時有重新連接提示；儲存空間受限時，僅在目前頁面記憶體保存登入狀態。取消建置會清理 GPU 資源，等待中的工作在恢復前再檢查取消狀態。沒有自動反覆重新整理。
+
+網址參數：?view=lite 指定輕量島嶼；?view=journal 直接開啟旅行手札。?view=full 可指定完整設定，但上次建置中斷時仍優先復原為手札，避免重複崩潰。照片及 Supabase 權限不變，未登入不能開相簿。
+
+驗證：node source/check-startup-v20.mjs、node source/check-world-v20.mjs、node source/check-ui-v19.mjs。完整輕量場景與既有幾何／站場檢查通過；瀏覽器以 390×844 驗證輕量 3D、載入中取消、手札登入、照片切換與放大、未登入相簿保護及五首音樂。未取得使用者的 iPhone／Safari 實機診斷，不能據此保證每款 Apple 裝置均已通過。
+
+參考：[WebKit 記憶體壓力與重載回報](https://bugs.webkit.org/show_bug.cgi?id=300782)、[Three.js WebGLRenderer 的 WebGL 2 需求](https://threejs.org/docs/pages/WebGLRenderer)。詳細驗證在本機 validation/v20/。
