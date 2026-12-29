@@ -7,3 +7,6 @@ description.xlsx
 .DS_Store
 source/
 audio/
+
+# Original photos stay local; private copies are in Supabase
+Album/
