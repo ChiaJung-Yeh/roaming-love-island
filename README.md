@@ -10,7 +10,7 @@
 node server.mjs
 ```
 
-開啟終端顯示的 localhost 網址。正式入口為 `index.html`，固定版本的 Three.js、OrbitControls、幾何工具與 Supabase SDK 位於 `assets/vendor/`，音樂位於 `assets/music/`，歷次檢視結果集中於 `preview/`。不要直接以 file:// 開啟，ES module 與授權相簿需要 HTTP 環境。
+開啟終端顯示的 localhost 網址。正式入口為 `index.html`，固定版本的 Three.js、OrbitControls、幾何工具與 Supabase SDK 位於 `assets/vendor/`，音樂位於 `assets/music/`，預覽檔案僅保留本機，不包含在公開 repository 或部署內容中。不要直接以 file:// 開啟，ES module 與授權相簿需要 HTTP 環境。
 
 可部署到 GitHub Pages 或其他 HTTPS 靜態主機。網站不需要公開伺服器端密鑰；建置與管理工具不包含在此公開版本。請保留第三方套件的授權文件。
 
