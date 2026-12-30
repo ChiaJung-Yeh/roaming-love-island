@@ -4,7 +4,7 @@
 
 **[開啟公開網站](https://chiajung-yeh.github.io/roaming-love-island/)**
 
-網站介面、模型、交通模擬、相簿索引與原創背景音樂均整合於單一 `index.html`。相片來自 Supabase 私密儲存，驗票登入後才能讀取；本機 `Album/` 保留原圖。Three.js、OrbitControls、幾何合併工具與 Tailwind CSS 使用固定版本 CDN，載入網站需要網路。
+網站介面、模型、交通模擬、相簿索引與原創背景音樂均整合於單一 `index.html`。相片來自 Supabase 私密儲存，驗票登入後才能讀取；本機 `Album/` 保留原圖。Three.js、OrbitControls、幾何合併工具及 Supabase 使用固定版本本地依賴；Tailwind CSS 已預先編譯並內嵌。私密相簿與登入需要網路。
 
 ## 使用
 
@@ -208,3 +208,14 @@ node source/check-quality-v21.mjs 以 12 組視窗／像素比例比對原 v19 �
 驗證入口：node source/check-rendering-v22.mjs、node source/check-world-v22.mjs、node source/check-startup-v20.mjs、node source/check-ui-v19.mjs。v21 的低解析度上限比對只代表歷史基準，現行解析度以 v22 為準。比較報告在本機 validation/v22/，本機場景建置時間不能等同於各款 Safari 的實機等待時間。
 
 參考：[Three.js InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html)、[WebGLRenderer 尺寸與像素比例](https://threejs.org/docs/pages/WebGLRenderer.html)。
+
+
+## v23 手機啟動優化
+
+維持 v22 高像素密度、抗鋸齒、陰影、貼圖及模型細節。模型建立時便共用相同尺寸的基本幾何，避免近九萬次重複建立；船隻避障使用附近物件索引與陸地包絡初篩，仍保留原有精確碰撞檢查。軌道淨空整理分批讓出執行時間。Tailwind 3.4.17 預先編譯後內嵌，免除開啟頁面時下載及執行樣式編譯器。
+
+啟動中斷紀錄另保存於本機儲存空間，完成繪製後在背景觀察 15 秒，不增加通行證等待時間。若 Safari 在準備或剛繪製完成時中止，十分鐘內再次開啟先使用旅行手札，避免自動反覆建立 3D；可自行按鈕重試。一般離開頁面會清除自己的準備紀錄，儲存受限時仍有手動復原選項。此措施無法保證所有 iOS 裝置都不被系統終止。
+
+相同本機完整場景測試：建置約 58.5→30.6 秒（縮短約 48%），渲染三角形仍為 5,580,628，維持十島、56 景點、100 台道路車、七列主線火車。這是本機建置比較，不代表每款 Safari 實際等待時間；未使用實體 iPhone 驗證。
+
+驗證：check-construction-v23.mjs、check-health-v23.mjs、check-world-v23.mjs、check-rendering-v22.mjs、check-startup-v20.mjs、check-ui-v19.mjs。測試報告保留在本機 validation/v23/。
