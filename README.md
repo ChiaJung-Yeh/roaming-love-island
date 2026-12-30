@@ -258,3 +258,20 @@ v23 的共用幾何、避障索引及預編譯樣式適用所有手機與電腦�
 後續流程：node source/build.mjs，執行 create-preview-v17／v18／v19／v22～v26.mjs，最後 node source/sync-previews.mjs。同步工具重建預覽索引、統一換行、同步 Git 工作副本並逐檔比對 SHA-256。預覽目錄現依使用者要求納入 GitHub，取代先前 QA 頁只保留本機的約定。照片、本機 description.xlsx、憑證及原始音訊仍不上傳。搬移前版本保留在本機 source/archive-v25/preview-before-move/。
 
 驗證入口：check-curves-v26.mjs、check-startup-v26.mjs、check-path-search-v26.mjs、check-world-v26.mjs、compare-world-v26.mjs、check-previews-v26.mjs，以及既有解析度／復原／介面檢查。
+
+
+## v27 首載瓶頸與 GPU 資料共用
+
+新增 terrain、transport（含道路／軌道／車站／車隊子階段）、模型綠地、靜態合併、材質編譯、GPU 上傳及完整首屏的分段計時，顯示於最新預覽的診斷面板。本機瀏覽器尺寸測試中，較重的一輪桌面 GPU 準備約占一半等待，手機初始繪製約占六成；背景分頁及 GPU 狀態會讓單次時間明顯波動，不能把這些數字視為所有實機的秒數保證。
+
+GPU 預備改為每批 192 個物件，完整上傳緩衝與貼圖時只提交少量不可見繪製，批次間讓出主執行緒。桌面涵蓋完整場景，手機維持原首屏視錐範圍。完整剔除包絡以原實例數預備，完成／錯誤／取消時恢復繪製範圍、實例數、可見狀態、剔除、矩陣更新、排序與渲染目標，避免首次移動或放大時少顯示模型。
+
+四次交通暖機仍執行，改用 frame(false) 只更新模擬，最後恢復完整幾何及陰影，繪製一次真正首屏。正常動畫仍以預設 frame(true) 執行；畫質、像素預算、陰影、抗鋸齒、貼圖、手勢、跟車與 30fps 規則保持原行為。建置階段改用可取消工作排程，減少不必要的螢幕刷新等待。
+
+完全相同的不可變靜態 BufferAttribute／索引在建置末端共用。逐位元確認後才共用，排除動態物件、混合用途幾何、動態屬性及上傳回呼，也排除與可變幾何共用的屬性。桌面移除約 23.35 MB、手機約 28.05 MB 重複 GPU 資料；全部頂點、法線、UV、索引、矩陣及實例資料內容不變。全場景雜湊與 v26 一致，維持 5,580,628 個渲染三角形、100 台道路車、七列主線火車及兩列輕軌。此節約不含貼圖或實例矩陣。
+
+最新預覽為 [preview/preview-v27.html](preview/preview-v27.html)，目錄為 [preview/](preview/)。通用 v17／v18／v19 與最新 v27 可由產生工具更新，較早的版本預覽保留為歷史結果；最後執行 node source/sync-previews.mjs，再將整個 preview 目錄同步到 GitHub。
+
+驗證入口：check-gpu-upload-v27.mjs、check-gpu-batches-v27.mjs、check-static-attributes-v27.mjs、check-curves-v27.mjs、check-world-v27.mjs、compare-world-v27.mjs、check-previews-v27.mjs、check-preview-syntax-v27.mjs，以及既有解析度、復原與介面測試。報告在本機 validation/v27/；未以實體 iPhone／Android 量測。
+
+GPU 預備使用正式畫布的 1×1 CSS 像素裁切區域，沿用正式 sRGB／ACES 管線，避免離屏目標產生額外著色器變體。畫布實際解析度不改變，首屏前完整恢復 viewport／scissor 並繪製全畫面。
