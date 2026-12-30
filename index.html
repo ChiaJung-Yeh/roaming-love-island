@@ -82,6 +82,8 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 .auth-screen{outline:none}
 .journal-map{position:absolute;inset:95px 18px 18px;z-index:2;overflow:auto;overscroll-behavior:contain;padding:22px;border:1px solid #e2dcc9;border-radius:17px;background:#faf6e9;color:#3d5749}.journal-map header{border-bottom:1px dashed #c8c8ae;padding-bottom:18px;margin-bottom:18px}.journal-map h2{font:600 26px 'Noto Serif TC',serif;margin:0 0 8px}.journal-map header p{font-size:12px;color:#7b876e}.journal-map header button{font-size:11px;padding:9px 13px;border-radius:7px;border:1px solid #becbb2;background:#e7eddf;color:#3c5a46}.journal-map>section{margin:22px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.journal-map h3{grid-column:1/-1;font:500 19px 'Noto Serif TC',serif;margin:0 0 4px}.journal-place{display:flex;flex-direction:column;gap:7px;padding:15px;text-align:left;border:1px solid #dddcc8;border-radius:9px;background:#fffdf5;color:#3d5749}.journal-place strong{font-size:14px}.journal-place span{font-size:11px;color:#7a846d;line-height:1.7}.map[data-render-mode=journal] .move-pad,.map[data-render-mode=journal] .compass,.map[data-render-mode=journal] .map-caption{display:none!important}#startup-note{font-size:11px;line-height:1.7;color:#7d6a4e;padding:9px;border:1px dashed #c4b58d;border-radius:5px;background:#f0e9d3}.print-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ticket-printing .print-secondary{background:#f9f4e7;color:#50684f;border-color:#bdc7af}@media(max-width:760px){.journal-map{inset:72px 10px 10px;padding:17px}.journal-map>section{grid-template-columns:1fr}.ticket-printing{padding:22px 18px}.ticket-printing p{line-height:1.8}.print-actions button{font-size:12px;min-height:40px}}
+/* Hide the optional journal shortcut during normal mobile printing; error recovery stays available. */
+@media(max-width:760px){#auth-screen[data-state="printing"] #print-journal{display:none!important}}
 </style><style>
 /* A compact travel notebook, with one stable photographic stage. */
 #album{width:min(1080px,96vw);max-height:94dvh;border-radius:8px;background:#f4edde;background-image:repeating-linear-gradient(0deg,#6f614608 0,#6f614608 1px,transparent 1px,transparent 4px);border:1px solid #c6b99e;box-shadow:0 30px 100px #172d3970}
@@ -141,9 +143,10 @@ html,body{height:100%;overflow:hidden}#app{min-height:0}.map{min-height:0}
  if(mode==='journal')status.textContent=state.recovered?'正在準備輕巧的旅行手札…':'正在準備旅行手札…';
  window.addEventListener('pagehide',function(){if(!state.failure)clearMarker(false)});
  window.addEventListener('error',function(event){var target=event.target;if(screen.dataset.state!=='ready'&&(event.error||target&&target.tagName==='SCRIPT'&&target.type==='module'))showRecovery('程式未能完整載入，請重新連接；舊版瀏覽器請先更新。')},true);
- setTimeout(function(){if(screen.dataset.state==='printing'){journal.hidden=false;lite.hidden=false;status.textContent=state.stage+' 準備較久，也可以先使用旅行手札。'}},25000);
+ setTimeout(function(){if(screen.dataset.state==='printing'){journal.hidden=false;lite.hidden=false;status.textContent=state.stage+(small?' 正在完成畫面準備，請稍候。':' 準備較久，也可以先使用旅行手札。')}},25000);
  setTimeout(function(){if(screen.dataset.state==='printing')showRecovery('這次準備時間較長，可以重新連接或先使用旅行手札。')},120000);
 })();
+
 </script>
 <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title"><div class="account-heading"><h2 id="account-title">我們的旅伴</h2><button id="account-close" type="button" aria-label="關閉帳號設定">×</button></div><p id="account-email"></p><form id="password-form"><h3>修改密碼</h3><label>目前密碼<input id="password-current" type="password" required autocomplete="current-password"></label><label>新密碼<input id="password-new" type="password" required minlength="12" autocomplete="new-password"><small>至少 12 個字元。</small></label><label>再次輸入新密碼<input id="password-confirm" type="password" required minlength="12" autocomplete="new-password"></label><button id="password-submit" type="submit">儲存新密碼</button></form><p id="account-status" role="status" aria-live="polite"></p><button id="auth-signout" type="button" class="signout-button">登出並清除照片</button></dialog>
 <div id="app" inert>
@@ -393,7 +396,14 @@ function sharedPrimitiveGeometry(type,args){
  if(primitiveGeometryCache.size>768){primitiveGeometryCache.delete(primitiveGeometryCache.keys().next().value);primitiveGeometryStats.evicted++;}primitiveGeometryStats.peakEntries=Math.max(primitiveGeometryStats.peakEntries,primitiveGeometryCache.size);primitiveGeometryStats.retainedEntries=primitiveGeometryCache.size;return geometry;
 }
 function releaseConstructionGeometry(geometry){if(!geometry.userData?.rliSharedPrimitive)geometry.dispose();}
-function cloneConstructionGeometry(geometry){const copy=geometry.clone();delete copy.userData.rliSharedPrimitive;copy.boundingBox=null;copy.boundingSphere=null;return copy;}
+function cloneConstructionGeometry(geometry){
+ // BufferGeometry.clone constructs the subclass first: avoid rebuilding its default vertices.
+ // This helper is used only for construction/instancing snapshots, never serialized as a primitive.
+ const copy=new T.BufferGeometry().copy(geometry);copy.type=geometry.type;
+ if(geometry.parameters)copy.parameters={...geometry.parameters};
+ copy.userData={...geometry.userData};delete copy.userData.rliSharedPrimitive;
+ copy.boundingBox=null;copy.boundingSphere=null;return copy;
+}
 function clearConstructionCache(){primitiveGeometryCache.clear();primitiveGeometryStats.retainedEntries=0;}
 
 // Broad phase only: preserve original ascending sample order and exact intersection test.
