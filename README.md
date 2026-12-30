@@ -243,3 +243,18 @@ v23 的共用幾何、避障索引及預編譯樣式適用所有手機與電腦�
 本機依序比較 v24 與 v25 完整場景：桌面 31.9→23.3 秒（縮短 27%），手機準備流程 26.2→22.0 秒（縮短 16%）。兩種流程各自的新舊頂點、法線、UV、索引、實例矩陣及世界變換雜湊完全相同，渲染三角形均為 5,580,628；30 處行人穿越及七處輕軌號誌交點逐項一致。這是同機 CPU 建置測試，排除網路與實際 GPU 耗時，不代表所有實機的等待時間或幀率。
 
 驗證入口：check-curves-v25.mjs、check-world-v25.mjs（desktop 或預設手機）、compare-world-v25.mjs，以及既有交點、解析度、載入復原和介面測試。報告保留於本機 validation/v25/。
+
+
+## v26 首次載入與預覽目錄
+
+首屏在 HTML head 提早 modulepreload Three.js、OrbitControls 及幾何工具，另預載登入 SDK，讓下載能與文件解析並行。道路幾何直接填入原密度的型別陣列，避免大量中間陣列與向量分配；建築／道路／鐵路淨空稽核先用保守包絡篩選，仍保留原本的逐點精確檢查。
+
+桌面 GPU 預載從十次逐城離屏繪製改為一次全場景離屏繪製，預載期間暫時關閉視錐剔除以涵蓋各城市全部可見物件；完成或失敗時都恢復原剔除設定、渲染目標並釋放離屏緩衝。原材質預編譯、首屏高解析度、陰影、抗鋸齒、建築細節及全部運具保留。手機保留現有準備策略並套用共用的下載、建模與稽核優化。這些調整不以降低解析度或延後登入後的資源準備縮短等待。
+
+兩種完整場景的新舊幾何雜湊、30 處行人穿越、七處輕軌號誌交點及所有交通數量一致。此次本機 CPU 建置比較受環境波動影響，未顯示穩定的整體桌面 CPU 加速；主要新增效益是提前首次下載、減少臨時配置與重複 GPU 預繪，實際等待依裝置、網路及 GPU 而異，非實體手機基準。
+
+所有預覽 HTML 統一在 [preview/](preview/)，包括舊版、最新模型檢視及 v25 比較基準；根目錄不再保留 preview HTML。新增索引 [preview/index.html](preview/index.html)，最新檢視為 [preview/preview-v26.html](preview/preview-v26.html)。子目錄預覽使用 base href=../ 維持模型、音樂、登入與私密相簿資源路徑。歷史預覽保留舊版介面；舊公開相簿路徑已停用，照片以正式登入網站為準。
+
+後續流程：node source/build.mjs，執行 create-preview-v17／v18／v19／v22～v26.mjs，最後 node source/sync-previews.mjs。同步工具重建預覽索引、統一換行、同步 Git 工作副本並逐檔比對 SHA-256。預覽目錄現依使用者要求納入 GitHub，取代先前 QA 頁只保留本機的約定。照片、本機 description.xlsx、憑證及原始音訊仍不上傳。搬移前版本保留在本機 source/archive-v25/preview-before-move/。
+
+驗證入口：check-curves-v26.mjs、check-startup-v26.mjs、check-path-search-v26.mjs、check-world-v26.mjs、compare-world-v26.mjs、check-previews-v26.mjs，以及既有解析度／復原／介面檢查。

@@ -11,14 +11,9 @@ audio/
 # Original photos stay local; private copies are in Supabase
 Album/
 
-# Local responsive UI review only
-preview-v19.html
+# Preview results are versioned under preview/
 
-# Local high-DPI QA page
-preview-v22.html
 
-preview-v23.html
 
-preview-v24.html
 
-preview-v25.html
+
