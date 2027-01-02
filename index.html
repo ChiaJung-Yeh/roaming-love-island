@@ -843,7 +843,7 @@ function buildAnpingBlueBridge(g,span){
 // The historic railway landmark is an actual double-track main-line bridge.
 function buildOperatingPingtungBridge(s,city){
  const r=rivers.find(r=>r.city===city),t=-78,p=r.point(t),span=30,railY=2.15,g=new T.Group();g.name=s.name;g.position.set(city.x+p.x,0,city.z+p.z);g.userData.referenceModel='photo-pingtung-multiple-polygonal-truss';g.userData.riverIntegrated={city:city.id,t,span,mouth:false,waterLevel:-1.56,railAligned:true};
- const steel=M('#53636f','',{metalness:.52,roughness:.60}),edge='#657580',dark='#43525d',railWidth=2.5,base=railY-.11,top=railY+4.65,bay=span/3,panels=6;
+ const steel=M('#aecbd6','',{metalness:.52,roughness:.60}),edge='#c0d7df',dark='#87a7b6',railWidth=2.5,base=railY-.11,top=railY+4.65,bay=span/3,panels=6;
  function member(a,b,width=.15,depth=.15){const A=V(...a),B=V(...b),delta=B.clone().sub(A),group=new T.Group(),len=delta.length();group.position.copy(A).add(B).multiplyScalar(.5);group.quaternion.setFromUnitVectors(V(0,1,0),delta.normalize());g.add(group);box(.035,len,depth,steel,group);for(const side of[-1,1])box(width,len,.026,steel,group,0,0,side*depth/2);}
  function joint(x,y,z){box(.29,.30,.07,edge,g,x,y,z);for(const dx of[-.085,.085])for(const dy of[-.09,.09]){const rivet=cyl(.017,.017,.025,6,dark,g,x+dx,y+dy,z+Math.sign(z)*.046);rivet.rotation.x=Math.PI/2;}}
  box(span,.24,5.18,'#8b8e86',g,0,railY-.27,0,'stone');for(const side of[-1,1])box(span,.24,.17,dark,g,0,railY-.28,side*2.50);
